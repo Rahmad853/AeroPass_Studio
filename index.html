@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroPass Studio — Global Digital Identity Card</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="material-theme-obsidian">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-core"></span>
+        </span>
+        <span class="brand-name">AeroPass Studio</span>
+      </div>
+      <span class="client-indicator" aria-label="Studio status active">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="indicator-text" data-i18n="statusActive">ACTIVE</span>
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="id" type="button">ID</button>
+        <button class="lang-btn" data-lang="jp" type="button">JP</button>
+      </div>
+
+      <button id="btn-stage-mode" class="top-btn top-btn-ghost" type="button" title="Toggle Fullscreen Stage Mode (H)">
+        <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 5.5V2.5H5.5M10.5 2.5H13.5V5.5M13.5 10.5V13.5H10.5M5.5 13.5H2.5V10.5" stroke="currentColor"
+            stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span id="stage-mode-label" data-i18n="stageMode">Stage</span>
+        <kbd class="kbd-hint">H</kbd>
+      </button>
+
+      <button id="btn-copy-link" class="top-btn" type="button">
+        <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M6.5 9.5L9.5 6.5M5.2 7.2L3.9 8.5C2.9 9.5 2.9 11.1 3.9 12.1C4.9 13.1 6.5 13.1 7.5 12.1L8.8 10.8M7.2 5.2L8.5 3.9C9.5 2.9 11.1 2.9 12.1 3.9C13.1 4.9 13.1 6.5 12.1 7.5L10.8 8.8"
+            stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span data-i18n="copyLink">Copy ID Link</span>
+      </button>
+
+      <button id="btn-export-vcf" class="top-btn" type="button">
+        <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 2.5H11L13.5 5V13.5H3V2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M5.5 13.5V9.5H10.5V13.5M5.5 2.5V5.5H9.5" stroke="currentColor" stroke-width="1.3"
+            stroke-linecap="round" />
+        </svg>
+        <span data-i18n="saveVcf">Save Contact (.vcf)</span>
+      </button>
+
+      <button id="btn-export-png" class="top-btn top-btn-primary" type="button">
+        <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2.5V10M8 10L5 7M8 10L11 7M2.5 11.5V13.5H13.5V11.5" stroke="currentColor" stroke-width="1.4"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span data-i18n="exportPng">Export Front 4K</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="studio-workspace">
+    <!-- Left Configurator (390px, scrollable) -->
+    <aside id="control-panel" class="control-panel" aria-label="ID Card Configurator">
+      <div class="panel-scroll">
+        <!-- Module 01: Card Material Finish -->
+        <section class="control-module">
+          <div class="module-header">
+            <span class="module-index">01</span>
+            <h2 class="module-title" data-i18n="mod1Title">Card Material Finish</h2>
+          </div>
+          <div class="material-grid" role="group" aria-label="Card Material Finish">
+            <button class="material-btn active" data-material="obsidian" type="button">
+              <span class="material-swatch swatch-obsidian" aria-hidden="true"></span>
+              <span class="material-label" data-i18n="matObsidian">Obsidian &amp; Gold</span>
+            </button>
+            <button class="material-btn" data-material="titanium" type="button">
+              <span class="material-swatch swatch-titanium" aria-hidden="true"></span>
+              <span class="material-label" data-i18n="matTitanium">Brushed Titanium</span>
+            </button>
+            <button class="material-btn" data-material="prism" type="button">
+              <span class="material-swatch swatch-prism" aria-hidden="true"></span>
+              <span class="material-label" data-i18n="matPrism">Smoked Glass</span>
+            </button>
+          </div>
+
+          <div class="color-custom-box">
+            <div class="color-custom-header">
+              <span class="color-custom-label" data-i18n="cardColor">Card Color</span>
+              <div class="color-hex-group">
+                <span id="val-card-color" class="color-hex-code">Auto</span>
+                <button id="btn-reset-color" class="btn-chip btn-chip-mini" type="button"
+                  data-i18n="resetColor">Default</button>
+              </div>
+            </div>
+            <div class="color-swatch-row">
+              <label class="color-picker-pill" title="Pick Any Color">
+                <input id="input-card-color" type="color" value="#6366F1" aria-label="Pick Custom Card Color">
+                <span id="color-picker-preview" class="color-picker-dot" aria-hidden="true"></span>
+                <span class="color-picker-text" data-i18n="pickColor">Pick Color</span>
+              </label>
+              <div class="color-presets" role="group" aria-label="Quick Color Presets">
+                <button class="color-preset-dot" data-color="#0F766E" style="--swatch:#0F766E" type="button"
+                  title="Emerald Teal" aria-label="Emerald Teal"></button>
+                <button class="color-preset-dot" data-color="#1D4ED8" style="--swatch:#1D4ED8" type="button"
+                  title="Cobalt Blue" aria-label="Cobalt Blue"></button>
+                <button class="color-preset-dot" data-color="#7E22CE" style="--swatch:#7E22CE" type="button"
+                  title="Royal Violet" aria-label="Royal Violet"></button>
+                <button class="color-preset-dot" data-color="#BE123C" style="--swatch:#BE123C" type="button"
+                  title="Crimson Rose" aria-label="Crimson Rose"></button>
+                <button class="color-preset-dot" data-color="#B45309" style="--swatch:#B45309" type="button"
+                  title="Imperial Gold" aria-label="Imperial Gold"></button>
+                <button class="color-preset-dot" data-color="#E2E8F0" style="--swatch:#E2E8F0" type="button"
+                  title="Pearl White" aria-label="Pearl White"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 02: Holder Identity Details -->
+        <section class="control-module">
+          <div class="module-header">
+            <span class="module-index">02</span>
+            <h2 class="module-title" data-i18n="mod2Title">Holder Identity Details</h2>
+          </div>
+
+          <div class="photo-upload-row">
+            <input id="input-photo" type="file" accept="image/*" class="sr-only-input">
+            <button id="btn-upload-photo" class="panel-action-btn panel-action-accent" type="button">
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2.8" width="12" height="10.4" rx="1.8" stroke="currentColor" stroke-width="1.35" />
+                <circle cx="5.8" cy="6.4" r="1.3" stroke="currentColor" stroke-width="1.2" />
+                <path d="M2.6 11.4L6.2 8.2L8.9 10.6L11 8.8L13.4 11.4" stroke="currentColor" stroke-width="1.25"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-i18n="uploadPortrait">Upload Portrait</span>
+            </button>
+            <button id="btn-reset-avatar" class="panel-action-btn" type="button" data-i18n="resetAvatar">Reset
+              Avatar</button>
+          </div>
+
+          <div class="photo-share-group">
+            <label class="field-group">
+              <span data-i18n="labelPhotoUrl">Shared Portrait URL / File</span>
+              <input id="input-photo-url" type="url" maxlength="2048" autocomplete="off" spellcheck="false"
+                placeholder="./foto.jpg atau https://...">
+            </label>
+            <p class="field-hint" data-i18n="photoShareHint">Letakkan foto.jpg satu folder dengan index.html di GitHub Pages agar foto ikut tampil saat QR dipindai.</p>
+          </div>
+
+          <div class="side-tabs" role="tablist" aria-label="Identity Card Side">
+            <button id="tab-btn-front" class="side-tab-btn active" type="button" role="tab" aria-selected="true"
+              aria-controls="tab-panel-front" data-side-tab="front" data-i18n="sideTabFront">Front Side</button>
+            <button id="tab-btn-back" class="side-tab-btn" type="button" role="tab" aria-selected="false"
+              aria-controls="tab-panel-back" data-side-tab="back" data-i18n="sideTabBack">Back Side</button>
+          </div>
+
+          <div id="tab-panel-front" class="side-tab-panel" role="tabpanel" aria-labelledby="tab-btn-front">
+            <div class="form-stack">
+              <div class="field-group">
+                <label for="input-name" data-i18n="labelName">Full Name</label>
+                <input id="input-name" type="text" value="Abd. Rahmad" maxlength="48" autocomplete="off"
+                  spellcheck="false">
+              </div>
+
+              <div class="field-group">
+                <label for="input-role" data-i18n="labelRole">Role / Title</label>
+                <input id="input-role" type="text" value="Software Engineer & Architect" maxlength="60"
+                  autocomplete="off" spellcheck="false">
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-id" data-i18n="labelId">Identity Number</label>
+                  <input id="input-id" type="text" value="IDN-60900125005" maxlength="24" autocomplete="off"
+                    spellcheck="false">
+                </div>
+                <div class="field-group">
+                  <label for="input-origin" data-i18n="labelOrigin">Origin / Base</label>
+                  <input id="input-origin" type="text" value="IDN • MAKASSAR" maxlength="24" autocomplete="off"
+                    spellcheck="false">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-phone" data-i18n="labelPhone">Phone / WA</label>
+                  <input id="input-phone" type="text" value="+62 811-4409-2030" maxlength="24" autocomplete="off"
+                    spellcheck="false">
+                </div>
+                <div class="field-group">
+                  <label for="input-email" data-i18n="labelEmail">Email</label>
+                  <input id="input-email" type="email" value="rahmad@aeropass.studio" maxlength="44" autocomplete="off"
+                    spellcheck="false">
+                </div>
+              </div>
+
+              <div class="qr-config-group">
+                <label class="field-section-label" data-i18n="labelQrMode">QR Code Payload Mode</label>
+                <div class="qr-mode-toggle" role="group" aria-label="QR Code Mode">
+                  <button class="qr-mode-btn active" type="button" data-qr-mode="live"
+                    data-i18n="qrModeLive">Live 3D Card</button>
+                  <button class="qr-mode-btn" type="button" data-qr-mode="contact"
+                    data-i18n="qrModeContact">Contact (MECARD)</button>
+                  <button class="qr-mode-btn" type="button" data-qr-mode="url"
+                    data-i18n="qrModeUrl">URL Link</button>
+                </div>
+
+                <div id="qr-share-base-field-wrap" class="field-group">
+                  <label for="input-share-base" data-i18n="labelShareBase">Share Base URL (optional)</label>
+                  <input id="input-share-base" type="url" maxlength="2048" autocomplete="off" spellcheck="false"
+                    placeholder="https://username.github.io/aeropass/">
+                </div>
+
+                <div id="qr-url-field-wrap" class="field-group hidden">
+                  <label for="input-url" data-i18n="labelUrl">QR Destination Link (URL)</label>
+                  <input id="input-url" type="url" value="https://mpyrahmad.my.id" maxlength="2048" autocomplete="off"
+                    spellcheck="false" placeholder="https://mpyrahmad.my.id">
+                </div>
+                <span id="qr-payload-hint" class="field-hint"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-panel-back" class="side-tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-back">
+            <div class="form-stack">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-dob" data-i18n="labelDob">Date of Birth</label>
+                  <input id="input-dob" type="text" value="14 AUG 1998" maxlength="18" autocomplete="off"
+                    spellcheck="false">
+                </div>
+                <div class="field-group">
+                  <label for="input-blood" data-i18n="labelBlood">Blood Type</label>
+                  <input id="input-blood" type="text" value="O+" maxlength="6" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-expiry" data-i18n="labelExpiry">Valid Thru</label>
+                  <input id="input-expiry" type="text" value="11 / 2030" maxlength="12" autocomplete="off"
+                    spellcheck="false">
+                </div>
+                <div class="field-group">
+                  <label for="input-emergency" data-i18n="labelEmergency">Emergency Contact</label>
+                  <input id="input-emergency" type="text" value="+62 812-4100-9988" maxlength="26" autocomplete="off"
+                    spellcheck="false">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-address" data-i18n="labelAddress">Residence Address</label>
+                <input id="input-address" type="text" value="Jl. Perintis Kemerdekaan KM.10, Makassar" maxlength="68"
+                  autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 03: Live Location & Solar Timezone -->
+        <section class="control-module">
+          <div class="module-header">
+            <span class="module-index">03</span>
+            <h2 class="module-title" data-i18n="mod3Title">Live Location &amp; Solar Timezone</h2>
+          </div>
+
+          <div class="field-group">
+            <label for="select-city" data-i18n="labelCity">Anchor City</label>
+            <select id="select-city">
+              <option value="makassar" data-tz="Asia/Makassar" data-lat="-5.1477" data-lon="119.4327" selected>Makassar,
+                Indonesia (WITA)</option>
+              <option value="tokyo" data-tz="Asia/Tokyo" data-lat="35.6762" data-lon="139.6503">Tokyo, Japan (JST)
+              </option>
+              <option value="london" data-tz="Europe/London" data-lat="51.5072" data-lon="-0.1276">London, UK (GMT)
+              </option>
+              <option value="newyork" data-tz="America/New_York" data-lat="40.7128" data-lon="-74.0060">New York, USA
+                (EST)</option>
+              <option value="sanfrancisco" data-tz="America/Los_Angeles" data-lat="37.7749" data-lon="-122.4194">San
+                Francisco, USA (PST)</option>
+              <option value="dubai" data-tz="Asia/Dubai" data-lat="25.2048" data-lon="55.2708">Dubai, UAE (GST)</option>
+            </select>
+          </div>
+
+          <div class="scrubber-box">
+            <div class="scrubber-meta">
+              <span class="scrubber-label" data-i18n="labelSolarTime">24-Hour Solar Scrubber</span>
+              <div class="scrubber-controls-right">
+                <span id="display-scrubber-time" class="mono-readout">LIVE</span>
+                <button id="btn-live-sync" class="btn-chip active" type="button" data-i18n="liveSync">Live Sync</button>
+              </div>
+            </div>
+            <input type="range" id="slider-time" min="0" max="1439" value="720"
+              aria-label="24-Hour Solar Cycle Scrubber">
+            <div class="scrubber-scale">
+              <span>00:00</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>23:59</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 04: Foil Signature & Hardware Optics -->
+        <section class="control-module">
+          <div class="module-header">
+            <span class="module-index">04</span>
+            <h2 class="module-title" data-i18n="mod4Title">Foil Signature &amp; Hardware Optics</h2>
+          </div>
+
+          <div class="signature-pad-wrap">
+            <canvas id="signature-pad" width="960" height="270" aria-label="Draw Holder Foil Signature"></canvas>
+            <span class="signature-baseline" aria-hidden="true"></span>
+          </div>
+
+          <div class="signature-controls">
+            <div class="ink-palette" role="group" aria-label="Foil Ink Color">
+              <button class="ink-btn active" data-ink="gold" type="button">
+                <span class="ink-dot ink-gold" aria-hidden="true"></span>
+                <span data-i18n="inkGold">Gold Foil</span>
+              </button>
+              <button class="ink-btn" data-ink="cyan" type="button">
+                <span class="ink-dot ink-cyan" aria-hidden="true"></span>
+                <span data-i18n="inkCyan">Holo Cyan</span>
+              </button>
+              <button class="ink-btn" data-ink="chrome" type="button">
+                <span class="ink-dot ink-chrome" aria-hidden="true"></span>
+                <span data-i18n="inkChrome">Silver</span>
+              </button>
+            </div>
+            <button id="btn-clear-signature" class="btn-chip" type="button" data-i18n="clearSig">Clear</button>
+          </div>
+
+          <div class="sliders-stack">
+            <div class="slider-item">
+              <div class="slider-header">
+                <label for="slider-depth" data-i18n="labelDepth">3D Depth</label>
+                <span id="val-depth" class="mono-value">13°</span>
+              </div>
+              <input type="range" id="slider-depth" min="0" max="24" value="13">
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-header">
+                <label for="slider-shimmer" data-i18n="labelShimmer">Holo Glare</label>
+                <span id="val-shimmer" class="mono-value">75%</span>
+              </div>
+              <input type="range" id="slider-shimmer" min="0" max="100" value="75">
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Interactive 3D ID Viewport -->
+    <section id="stage-viewport" class="stage-viewport" aria-label="Interactive 3D Digital ID Viewport">
+      <div class="stage-grid-bg" aria-hidden="true"></div>
+      <div class="stage-ambient-glow" aria-hidden="true"></div>
+
+      <div class="stage-hud-top">
+        <div class="hud-left-cluster">
+          <div id="hud-angles" class="hud-telemetry">ROT X: 0.0° | ROT Y: 0.0°</div>
+          <button id="btn-gyro" class="gyro-pill-btn hidden" type="button" data-i18n="enableGyro">Enable Gyro
+            3D</button>
+        </div>
+        <div class="camera-toolbar" role="group" aria-label="Camera and Flip Controls">
+          <button class="cam-preset-btn active" data-cam="interactive" type="button"
+            data-i18n="camInteractive">Interactive 3D</button>
+          <button class="cam-preset-btn" data-cam="flat" type="button" data-i18n="camFlat">Front Flat</button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button id="btn-flip-card" class="cam-preset-btn cam-flip-btn" type="button" title="Flip Card (F)">
+            <span id="flip-card-label" data-i18n="flipCard">Flip Card</span>
+            <kbd class="kbd-hint">F</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-stage-center">
+        <div class="card-perspective-shell">
+          <!-- Outer Tilt Wrapper (Cursor / Gyroscope 3D Lerp) -->
+          <div id="card-tilt-wrapper" class="card-tilt-wrapper">
+            <!-- Inner Flipper (180-degree Front/Back) -->
+            <div id="card-flipper" class="card-flipper">
+              <!-- FRONT FACE: Executive Luxury Digital Identity Card -->
+              <div id="card-3d" class="aeropass-card card-face card-front material-obsidian">
+                <div class="card-surface-fx" aria-hidden="true"></div>
+                <div class="card-grain-fx" aria-hidden="true"></div>
+                <div id="card-glare" class="card-glare" aria-hidden="true"></div>
+                <div class="card-inner-frame" aria-hidden="true"></div>
+
+                <!-- Baris 1: Minimalist Executive Header (32px) -->
+                <div class="card-top-row card-layer-2">
+                  <div class="card-brand-group">
+                    <svg class="card-emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <polygon points="12,2.2 20.5,7.1 20.5,16.9 12,21.8 3.5,16.9 3.5,7.1" stroke="currentColor"
+                        stroke-width="1.35" />
+                      <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                    <span class="card-brand-tag" data-i18n="frontBrandTag">AEROPASS // EXECUTIVE IDENTITY</span>
+                  </div>
+                  <span id="card-status-badge" class="status-pill">☀️ DAYLIGHT • 20:30 WITA</span>
+                </div>
+
+                <!-- Baris 2: Core Identity Grid (116px Left | 1fr Right, gap 22px) -->
+                <div class="card-id-body">
+                  <div class="left-identity-col card-layer-2">
+                    <div class="portrait-box">
+                      <div class="portrait-frame">
+                        <img id="card-portrait-img" alt="Holder Portrait">
+                        <span id="card-country-code" class="portrait-country-tag">IDN</span>
+                        <span class="portrait-verified-badge" data-i18n="portraitVerified">VERIFIED</span>
+                      </div>
+                    </div>
+
+                    <div class="front-sig-box">
+                      <canvas id="card-front-signature" width="464" height="152"></canvas>
+                      <span class="front-sig-rule" aria-hidden="true"></span>
+                      <span class="front-sig-label" data-i18n="frontSigLabel">SIGNATURE</span>
+                    </div>
+                  </div>
+
+                  <div class="biodata-col card-layer-3">
+                    <div class="bio-header-block">
+                      <h1 id="card-display-name" class="card-name">Abd. Rahmad</h1>
+                      <p id="card-display-role" class="card-role">Software Engineer &amp; Architect</p>
+                    </div>
+
+                    <div class="bio-meta-grid-2x2">
+                      <div class="bio-meta-cell">
+                        <span class="bio-micro-label" data-i18n="bioIdNum">ID NUMBER</span>
+                        <span id="card-display-id" class="bio-meta-val">IDN-60900125005</span>
+                      </div>
+                      <div class="bio-meta-cell">
+                        <span class="bio-micro-label" data-i18n="bioPhone">PHONE / WA</span>
+                        <span id="card-display-phone" class="bio-meta-val">+62 811-4409-2030</span>
+                      </div>
+                      <div class="bio-meta-cell">
+                        <span class="bio-micro-label" data-i18n="bioEmail">EMAIL</span>
+                        <span id="card-display-email" class="bio-meta-val">rahmad@aeropass.studio</span>
+                      </div>
+                      <div class="bio-meta-cell">
+                        <span class="bio-micro-label" data-i18n="bioOrigin">ORIGIN / BASE</span>
+                        <span id="card-display-origin" class="bio-meta-val">IDN • MAKASSAR</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Baris 3: Bottom Telemetry & Precision QR Viewfinder (86px) -->
+                <div class="card-bottom-grid">
+                  <div class="solar-panel card-layer-2">
+                    <div class="solar-panel-header">
+                      <span id="card-tz-label" class="solar-tz-label">MKS • UTC+8</span>
+                      <span id="card-local-time" class="solar-local-time">20:30:00</span>
+                    </div>
+                    <div class="solar-canvas-wrap">
+                      <canvas id="solar-map-canvas" width="1520" height="216"></canvas>
+                    </div>
+                  </div>
+
+                  <div class="qr-panel card-layer-3" title="Precision Biometric QR Link">
+                    <div class="qr-viewfinder">
+                      <span class="vf-corner vf-tl" aria-hidden="true"></span>
+                      <span class="vf-corner vf-tr" aria-hidden="true"></span>
+                      <span class="vf-corner vf-bl" aria-hidden="true"></span>
+                      <span class="vf-corner vf-br" aria-hidden="true"></span>
+                      <canvas id="qr-canvas" width="450" height="450"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BACK FACE: Official Biometric Security, Records & MRZ -->
+              <div id="card-back" class="aeropass-card card-face card-back material-obsidian">
+                <div class="card-surface-fx" aria-hidden="true"></div>
+                <div class="card-grain-fx" aria-hidden="true"></div>
+                <div id="card-back-glare" class="card-glare card-glare-back" aria-hidden="true"></div>
+                <div class="card-inner-frame" aria-hidden="true"></div>
+
+                <!-- Metallic Magnetic Security Stripe -->
+                <div class="magstripe-band card-layer-2" aria-hidden="true">
+                  <div class="magstripe-sheen"></div>
+                  <span class="magstripe-micro">AEROPASS ISO/IEC 7810 • ICAO 9303 EXECUTIVE CREDENTIAL</span>
+                </div>
+
+                <!-- Official Holder Records (3 cols + 2 cols) -->
+                <div class="back-records-panel card-layer-2">
+                  <div class="back-records-row3">
+                    <div class="bio-meta-cell">
+                      <span class="bio-micro-label" data-i18n="bioDob">DATE OF BIRTH</span>
+                      <span id="card-back-dob" class="bio-meta-val">14 AUG 1998</span>
+                    </div>
+                    <div class="bio-meta-cell">
+                      <span class="bio-micro-label" data-i18n="bioBlood">BLOOD TYPE</span>
+                      <span id="card-back-blood" class="bio-meta-val">O+</span>
+                    </div>
+                    <div class="bio-meta-cell">
+                      <span class="bio-micro-label" data-i18n="bioExpiry">VALID THRU</span>
+                      <span id="card-display-expiry" class="bio-meta-val">11 / 2030</span>
+                    </div>
+                  </div>
+                  <div class="back-records-row2">
+                    <div class="bio-meta-cell">
+                      <span class="bio-micro-label" data-i18n="bioEmergency">EMERGENCY CONTACT</span>
+                      <span id="card-back-emergency" class="bio-meta-val">+62 812-4100-9988</span>
+                    </div>
+                    <div class="bio-meta-cell">
+                      <span class="bio-micro-label" data-i18n="bioAddress">ADDRESS</span>
+                      <span id="card-back-address" class="bio-meta-val">Jl. Perintis Kemerdekaan KM.10, Makassar</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verification Row: Large Foil Signature + EMV Chip & SHA-256 -->
+                <div class="card-back-mid">
+                  <div class="back-signature-panel card-layer-2">
+                    <div class="back-sub-header">
+                      <span class="back-sub-label" data-i18n="backSigLabel">AUTHORIZED HOLDER SIGNATURE</span>
+                      <span id="back-ink-tag" class="back-ink-tag">GOLD FOIL INK</span>
+                    </div>
+                    <div class="back-signature-frame">
+                      <canvas id="card-back-signature" width="1120" height="280"></canvas>
+                      <span class="back-sig-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="back-sig-meta">
+                      <span id="back-owner-meta" class="back-meta-text">Abd. Rahmad</span>
+                      <span id="back-id-meta" class="back-meta-text">IDN-60900125005</span>
+                    </div>
+                  </div>
+
+                  <div class="back-chip-panel card-layer-3">
+                    <div class="chip-top-row">
+                      <svg class="emv-chip-svg" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="chipGold" x1="0" y1="0" x2="46" y2="34" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FDE68A" />
+                            <stop offset="45%" stop-color="#D97706" />
+                            <stop offset="75%" stop-color="#FEF3C7" />
+                            <stop offset="100%" stop-color="#92400E" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="1" y="1" width="44" height="32" rx="5.5" fill="url(#chipGold)"
+                          stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                        <path d="M1 12H15M1 22H15M31 12H45M31 22H45M15 1V33M31 1V33M15 17H31"
+                          stroke="rgba(17,24,39,0.58)" stroke-width="1.2" />
+                        <rect x="17.5" y="10" width="11" height="14" rx="2.5" stroke="rgba(17,24,39,0.58)"
+                          stroke-width="1.2" fill="rgba(255,255,255,0.16)" />
+                      </svg>
+                      <div class="chip-meta-right">
+                        <span class="chip-title" data-i18n="chipTitle">BIOMETRIC ENCLAVE</span>
+                        <span class="chip-sub">CRYPTO SHA-256</span>
+                      </div>
+                    </div>
+
+                    <div class="sha-hash-box">
+                      <span class="sha-label" data-i18n="shaLabel">LIVE SHA-256 ID HASH</span>
+                      <code id="card-sha-hash"
+                        class="sha-hash-text">0000000000000000000000000000000000000000000000000000000000000000</code>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Row: Machine Readable Zone (MRZ) -->
+                <div id="card-mrz-box" class="card-mrz-box card-layer-2" aria-label="Machine Readable Zone">
+                  <div id="mrz-line-1" class="mrz-line">
+                    ID&lt;AEROPASS&lt;&lt;RAHMAD&lt;&lt;ABD&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+                  </div>
+                  <div id="mrz-line-2" class="mrz-line">
+                    IDN609001250&lt;8IDN3011005M&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallet Deck Bar (Bottom of Stage) -->
+      <div class="stage-footer-dock">
+        <div id="wallet-deck-bar" class="wallet-deck-bar" aria-label="Identity Wallet Deck">
+          <div id="wallet-cards-list" class="wallet-cards-list"></div>
+          <div class="wallet-deck-actions">
+            <button id="btn-wallet-add" class="wallet-action-btn" type="button" title="Add New ID Pass (Max 4)">
+              <span>+</span>
+              <span data-i18n="newPass">New ID</span>
+            </button>
+            <button id="btn-wallet-delete" class="wallet-action-btn wallet-delete-btn" type="button"
+              title="Delete Active ID Pass" aria-label="Delete Active ID Pass">
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 4.5H12.5M6.2 4.5V3H9.8V4.5M5 4.5L5.5 12.8H10.5L11 4.5" stroke="currentColor"
+                  stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <span class="stage-hint" data-i18n="stageHint">MOVE POINTER TO TILT • [F] FLIP CARD • [H] STAGE VIEW</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
