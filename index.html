@@ -468,7 +468,7 @@
                       <span id="card-local-time" class="solar-local-time">20:30:00</span>
                     </div>
                     <div class="solar-canvas-wrap">
-                      <canvas id="solar-map-canvas" width="1520" height="216"></canvas>
+                      <canvas id="solar-map-canvas" width="1176" height="360"></canvas>
                     </div>
                   </div>
 
@@ -485,7 +485,7 @@
                 </div>
               </div>
 
-              <!-- BACK FACE: Official Biometric Security, Records & MRZ -->
+              <!-- BACK FACE: Holder Records and Signature -->
               <div id="card-back" class="aeropass-card card-face card-back material-obsidian">
                 <div class="card-surface-fx" aria-hidden="true"></div>
                 <div class="card-grain-fx" aria-hidden="true"></div>
@@ -495,7 +495,7 @@
                 <!-- Metallic Magnetic Security Stripe -->
                 <div class="magstripe-band card-layer-2" aria-hidden="true">
                   <div class="magstripe-sheen"></div>
-                  <span class="magstripe-micro">AEROPASS ISO/IEC 7810 • ICAO 9303 EXECUTIVE CREDENTIAL</span>
+                  <span class="magstripe-micro">AEROPASS • DIGITAL IDENTITY CARD</span>
                 </div>
 
                 <!-- Official Holder Records (3 cols + 2 cols) -->
@@ -526,7 +526,7 @@
                   </div>
                 </div>
 
-                <!-- Verification Row: Large Foil Signature + EMV Chip & SHA-256 -->
+                <!-- Signature and holder identity -->
                 <div class="card-back-mid">
                   <div class="back-signature-panel card-layer-2">
                     <div class="back-sub-header">
@@ -541,47 +541,6 @@
                       <span id="back-owner-meta" class="back-meta-text">Abd. Rahmad</span>
                       <span id="back-id-meta" class="back-meta-text"></span>
                     </div>
-                  </div>
-
-                  <div class="back-chip-panel card-layer-3">
-                    <div class="chip-top-row">
-                      <svg class="emv-chip-svg" viewBox="0 0 46 34" fill="none" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="chipGold" x1="0" y1="0" x2="46" y2="34" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FDE68A" />
-                            <stop offset="45%" stop-color="#D97706" />
-                            <stop offset="75%" stop-color="#FEF3C7" />
-                            <stop offset="100%" stop-color="#92400E" />
-                          </linearGradient>
-                        </defs>
-                        <rect x="1" y="1" width="44" height="32" rx="5.5" fill="url(#chipGold)"
-                          stroke="rgba(255,255,255,0.45)" stroke-width="1" />
-                        <path d="M1 12H15M1 22H15M31 12H45M31 22H45M15 1V33M31 1V33M15 17H31"
-                          stroke="rgba(17,24,39,0.58)" stroke-width="1.2" />
-                        <rect x="17.5" y="10" width="11" height="14" rx="2.5" stroke="rgba(17,24,39,0.58)"
-                          stroke-width="1.2" fill="rgba(255,255,255,0.16)" />
-                      </svg>
-                      <div class="chip-meta-right">
-                        <span class="chip-title" data-i18n="chipTitle">BIOMETRIC ENCLAVE</span>
-                        <span class="chip-sub">CRYPTO SHA-256</span>
-                      </div>
-                    </div>
-
-                    <div class="sha-hash-box">
-                      <span class="sha-label" data-i18n="shaLabel">LIVE SHA-256 ID HASH</span>
-                      <code id="card-sha-hash"
-                        class="sha-hash-text">0000000000000000000000000000000000000000000000000000000000000000</code>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Bottom Row: Machine Readable Zone (MRZ) -->
-                <div id="card-mrz-box" class="card-mrz-box card-layer-2" aria-label="Machine Readable Zone">
-                  <div id="mrz-line-1" class="mrz-line">
-                    ID&lt;AEROPASS&lt;&lt;RAHMAD&lt;&lt;ABD&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-                  </div>
-                  <div id="mrz-line-2" class="mrz-line">
-                    IDN609001250&lt;8IDN3011005M&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04
                   </div>
                 </div>
               </div>

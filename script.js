@@ -342,11 +342,7 @@
       qrHintOverflow: 'Payload exceeds the 520-byte Version 15-L limit; shorten the link or shared details.',
       qrHintInvalid: 'Check the share base or destination URL; use a valid HTTP(S) URL.',
       qrHintEmpty: 'Link empty — using default https://mpyrahmad.my.id',
-      backHeader: 'AEROPASS ENCLAVE // CRYPTOGRAPHIC SIGNATURE',
       backSigLabel: 'AUTHORIZED HOLDER SIGNATURE',
-      chipTitle: 'BIOMETRIC ENCLAVE',
-      backHashLabel: 'LIVE SHA-256 ID HASH',
-      backMrzLabel: 'ICAO 9303 MACHINE READABLE ZONE',
       walletTitle: 'IDENTITY WALLET',
       btnNewId: 'New ID',
       btnDeleteId: 'Delete',
@@ -463,11 +459,7 @@
       qrHintOverflow: 'Payload melebihi batas 520 byte Versi 15-L; persingkat tautan atau detail berbagi.',
       qrHintInvalid: 'Periksa URL dasar berbagi atau tujuan; gunakan URL HTTP(S) yang valid.',
       qrHintEmpty: 'Link kosong — memakai bawaan https://mpyrahmad.my.id',
-      backHeader: 'ENKLAVE AEROPASS // TANDA TANGAN KRIPTOGRAFI',
       backSigLabel: 'TANDA TANGAN RESMI PEMEGANG',
-      chipTitle: 'ENKLAVE BIOMETRIK',
-      backHashLabel: 'HASH ID SHA-256 LANGSUNG',
-      backMrzLabel: 'ZONA BACA MESIN ICAO 9303',
       walletTitle: 'DOMPET IDENTITAS',
       btnNewId: 'ID Baru',
       btnDeleteId: 'Hapus',
@@ -584,11 +576,7 @@
       qrHintOverflow: 'ペイロードがバージョン15-Lの上限520バイトを超えています。リンクまたは共有情報を短くしてください。',
       qrHintInvalid: '共有ベースURLまたはリンク先を確認し、有効なHTTP(S) URLを入力してください。',
       qrHintEmpty: 'URL未入力 — https://mpyrahmad.my.id を使用',
-      backHeader: 'AEROPASS エンクレーブ // 暗号署名',
       backSigLabel: '所有者公式署名',
-      chipTitle: '生体認証エンクレーブ',
-      backHashLabel: 'ライブ SHA-256 IDハッシュ',
-      backMrzLabel: 'ICAO 9303 機械読取領域',
       walletTitle: 'IDウォレット',
       btnNewId: '新規ID',
       btnDeleteId: '削除',
@@ -723,9 +711,6 @@
     targetRotX: 0,
     targetRotY: 0,
     lastQrMatrix: null,
-    lastShaHex: '',
-    lastMrz1: '',
-    lastMrz2: '',
     isDrawingSig: false,
     currentStroke: null,
     avatarCache: new Map(),
@@ -1030,11 +1015,6 @@
     cardBackSignature: document.getElementById('card-back-signature'),
     backOwnerMeta: document.getElementById('back-owner-meta'),
     backIdMeta: document.getElementById('back-id-meta'),
-    cardShaHash: document.getElementById('card-sha-hash'),
-    cardMrzBox: document.getElementById('card-mrz-box'),
-    mrzLine1: document.getElementById('mrz-line-1'),
-    mrzLine2: document.getElementById('mrz-line-2'),
-
     walletDeckBar: document.getElementById('wallet-deck-bar'),
     walletCardsList: document.getElementById('wallet-cards-list'),
     btnWalletAdd: document.getElementById('btn-wallet-add'),
@@ -1367,244 +1347,14 @@
   }
 
   // ============================================================================
-  // 6. CRYPTOGRAPHIC ENCLAVE (SHA-256) & ICAO 9303 2-LINE 44-CHAR MRZ
+  // 6. HOLDER COUNTRY TAG
   // ============================================================================
-
-  function syncSha256Fallback(asciiText) {
-    // Minimal RFC 6234 SHA-256 for insecure contexts lacking subtle.digest
-    const bytes = new TextEncoder().encode(asciiText);
-    const bitLen = bytes.length * 8;
-    const padLen = ((56 - ((bytes.length + 1) % 64)) + 64) % 64;
-    const buf = new Uint8Array(bytes.length + 1 + padLen + 8);
-    buf.set(bytes);
-    buf[bytes.length] = 0x80;
-    const view = new DataView(buf.buffer);
-    view.setUint32(buf.length - 4, bitLen >>> 0, false);
-    view.setUint32(buf.length - 8, Math.floor(bitLen / 0x100000000), false);
-
-    const K = [
-      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ];
-    let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    const W = new Uint32Array(64);
-    const rotr = (n, x) => (x >>> n) | (x << (32 - n));
-
-    for (let off = 0; off < buf.length; off += 64) {
-      for (let i = 0; i < 16; i += 1) W[i] = view.getUint32(off + i * 4, false);
-      for (let i = 16; i < 64; i += 1) {
-        const s0 = rotr(7, W[i - 15]) ^ rotr(18, W[i - 15]) ^ (W[i - 15] >>> 3);
-        const s1 = rotr(17, W[i - 2]) ^ rotr(19, W[i - 2]) ^ (W[i - 2] >>> 10);
-        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
-      }
-      let [a, b, c, d, e, f, g, h] = H;
-      for (let i = 0; i < 64; i += 1) {
-        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-        const ch = (e & f) ^ (~e & g);
-        const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
-        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const temp2 = (S0 + maj) >>> 0;
-        h = g; g = f; f = e; e = (d + temp1) >>> 0;
-        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-      }
-      H = H.map((v, i) => (v + [a, b, c, d, e, f, g, h][i]) >>> 0);
-    }
-    return H.map((v) => v.toString(16).padStart(8, '0')).join('').toUpperCase();
-  }
-
-  async function computeSha256Hex(card) {
-    const cityInfo = CITY_CONFIG[card.city] || CITY_CONFIG.makassar;
-    const raw = [
-      card.name,
-      card.role,
-      card.idNumber,
-      card.origin,
-      card.phone,
-      card.email,
-      card.dob,
-      card.bloodType,
-      card.expiry,
-      card.emergency,
-      card.address,
-      cityInfo.tz,
-      card.url,
-      card.material,
-      card.customColor
-    ].join('|');
-
-    if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
-      try {
-        const data = new TextEncoder().encode(raw);
-        const digest = await window.crypto.subtle.digest('SHA-256', data);
-        const arr = Array.from(new Uint8Array(digest));
-        return arr.map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-      } catch (_e) {
-        return syncSha256Fallback(raw);
-      }
-    }
-    return syncSha256Fallback(raw);
-  }
-
   function extractCountryCode(origin, cityKey) {
     const clean = (origin || '').toUpperCase().replace(/[^A-Z]/g, '');
     if (clean.length >= 3) return clean.slice(0, 3);
     if (clean.length > 0) return clean.padEnd(3, '<');
     const cfg = CITY_CONFIG[cityKey];
     return cfg ? cfg.country : 'IDN';
-  }
-
-  function mrzSanitize(str) {
-    return (str || '')
-      .toUpperCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^A-Z0-9]+/g, '<')
-      .replace(/^<+|<+$/g, '');
-  }
-
-  function mrzCheckDigit(str) {
-    const weights = [7, 3, 1];
-    let total = 0;
-    for (let i = 0; i < str.length; i += 1) {
-      const ch = str[i];
-      let val = 0;
-      if (ch >= '0' && ch <= '9') {
-        val = ch.charCodeAt(0) - 48;
-      } else if (ch >= 'A' && ch <= 'Z') {
-        val = ch.charCodeAt(0) - 55; // A=10 .. Z=35
-      }
-      total += val * weights[i % 3];
-    }
-    return String(total % 10);
-  }
-
-  const MRZ_MONTHS = {
-    JAN: '01', JANUARI: '01', JANUARY: '01',
-    FEB: '02', FEBRUARI: '02', FEBRUARY: '02',
-    MAR: '03', MARET: '03', MARCH: '03',
-    APR: '04', APRIL: '04',
-    MAY: '05', MEI: '05',
-    JUN: '06', JUNI: '06', JUNE: '06',
-    JUL: '07', JULI: '07', JULY: '07',
-    AUG: '08', AGU: '08', AGT: '08', AGUSTUS: '08', AUGUST: '08',
-    SEP: '09', SEPT: '09', SEPTEMBER: '09',
-    OCT: '10', OKT: '10', OKTOBER: '10', OCTOBER: '10',
-    NOV: '11', NOVEMBER: '11', NOP: '11',
-    DEC: '12', DES: '12', DESEMBER: '12', DECEMBER: '12'
-  };
-
-  function formatMrzDate6(yearNum, monthNum, dayNum) {
-    if (!Number.isInteger(yearNum) || !Number.isInteger(monthNum) || !Number.isInteger(dayNum)) return '<<<<<<';
-    if (monthNum < 1 || monthNum > 12 || dayNum < 1 || dayNum > 31) return '<<<<<<';
-    const yy = String(yearNum).slice(-2).padStart(2, '0');
-    const mm = String(monthNum).padStart(2, '0');
-    const dd = String(dayNum).padStart(2, '0');
-    return `${yy}${mm}${dd}`;
-  }
-
-  function parseDobToMrz(dob) {
-    const raw = (dob || '').trim().toUpperCase();
-    if (!raw) return '<<<<<<';
-
-    // ISO date: YYYY-MM-DD or YYYY/MM/DD
-    const isoMatch = raw.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
-    if (isoMatch) {
-      return formatMrzDate6(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
-    }
-
-    // Numeric: DD/MM/YYYY or DD-MM-YYYY (with MM/DD fallback when day slot exceeds 12)
-    const slashMatch = raw.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
-    if (slashMatch) {
-      let d = Number(slashMatch[1]);
-      let m = Number(slashMatch[2]);
-      const y = Number(slashMatch[3]);
-      if (m > 12 && d >= 1 && d <= 12) {
-        [m, d] = [d, m];
-      }
-      return formatMrzDate6(y, m, d);
-    }
-
-    // Textual: "14 AUG 1998", "14 AGU 1998", "AUG 14 1998", "AUG 14, 1998"
-    const tokens = raw.replace(/[,]+/g, ' ').split(/\s+/).filter(Boolean);
-    if (tokens.length >= 3) {
-      const monthFromToken = (tok) => MRZ_MONTHS[tok] || MRZ_MONTHS[tok.slice(0, 3)] || '';
-      const monMid = monthFromToken(tokens[1]);
-      if (monMid && /^\d{1,2}$/.test(tokens[0]) && /^\d{2,4}$/.test(tokens[2])) {
-        return formatMrzDate6(Number(tokens[2]), Number(monMid), Number(tokens[0]));
-      }
-      const monFirst = monthFromToken(tokens[0]);
-      if (monFirst && /^\d{1,2}$/.test(tokens[1]) && /^\d{2,4}$/.test(tokens[2])) {
-        return formatMrzDate6(Number(tokens[2]), Number(monFirst), Number(tokens[1]));
-      }
-    }
-
-    return '<<<<<<';
-  }
-
-  function parseExpiryToMrz(expiry) {
-    const nums = (expiry || '').match(/\d+/g) || [];
-    if (nums.length >= 2) {
-      const mm = nums[0].padStart(2, '0').slice(-2);
-      const yy = nums[1].padStart(2, '0').slice(-2);
-      return `${yy}${mm}01`;
-    }
-    if (nums.length === 1 && nums[0].length >= 4) {
-      return `${nums[0].slice(-2)}0101`;
-    }
-    return '<<<<<<';
-  }
-
-  function buildMrzLines(card) {
-    const country = extractCountryCode(card.origin, card.city).padEnd(3, '<').slice(0, 3);
-    const words = (card.name || '')
-      .toUpperCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^A-Z0-9\s]+/g, '')
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
-
-    let nameSection = '';
-    if (words.length >= 2) {
-      const surname = words[words.length - 1];
-      const given = words.slice(0, -1).join('<');
-      nameSection = `${surname}<<${given}`;
-    } else if (words.length === 1) {
-      nameSection = words[0];
-    } else {
-      nameSection = 'UNSPECIFIED';
-    }
-    const line1 = (`ID${country}${nameSection}`).padEnd(44, '<').slice(0, 44);
-
-    const idClean = mrzSanitize(card.idNumber);
-    const docNum = idClean.slice(0, 9).padEnd(9, '<');
-    const docChk = mrzCheckDigit(docNum);
-
-    const dobLike = parseDobToMrz(card.dob);
-    const dobChk = mrzCheckDigit(dobLike);
-    const exp = parseExpiryToMrz(card.expiry);
-    const expChk = mrzCheckDigit(exp);
-
-    const tailSource = idClean.length > 9 ? idClean.slice(9) : mrzSanitize(card.role).slice(0, 14);
-    const optionalField = tailSource.slice(0, 14).padEnd(14, '<');
-    const optChk = mrzCheckDigit(optionalField);
-
-    const compositeSrc = `${docNum}${docChk}${dobLike}${dobChk}${exp}${expChk}${optionalField}${optChk}`;
-    const compositeChk = mrzCheckDigit(compositeSrc);
-
-    const line2 = (`${docNum}${docChk}${country}${dobLike}${dobChk}X${exp}${expChk}${optionalField}${optChk}${compositeChk}`)
-      .padEnd(44, '<')
-      .slice(0, 44);
-
-    return { line1, line2 };
   }
 
   // ============================================================================
@@ -1841,7 +1591,7 @@
 
     // Centered proportional equirectangular projection with high projector readability
     const mapH = h * 0.94;
-    const mapW = Math.min(w * 0.92, mapH * 3.15);
+    const mapW = Math.min(w * 0.92, mapH * 2);
     const offsetX = (w - mapW) / 2;
     const offsetY = (h - mapH) / 2;
 
@@ -2217,11 +1967,6 @@
       bioExpiry: t.bioExpiry,
       stageHint: t.stageHint,
       backSigLabel: t.backSigLabel,
-      chipTitle: t.chipTitle,
-      shaLabel: t.backHashLabel,
-      'back.header': t.backHeader,
-      'back.hashLabel': t.backHashLabel,
-      'back.mrzLabel': t.backMrzLabel,
       'wallet.title': t.walletTitle,
       newPass: t.btnNewId,
       'wallet.add': t.btnNewId,
@@ -2580,23 +2325,6 @@
     if (el.backInkTag) el.backInkTag.textContent = t[ink.labelKey] || 'FOIL INK';
     if (el.backOwnerMeta) el.backOwnerMeta.textContent = card.name || '—';
     if (el.backIdMeta) el.backIdMeta.textContent = card.idNumber || '—';
-
-    // Machine Readable Zone (exact 2 lines x 44 chars)
-    const { line1, line2 } = buildMrzLines(card);
-    state.lastMrz1 = line1;
-    state.lastMrz2 = line2;
-    if (el.mrzLine1) el.mrzLine1.textContent = line1;
-    if (el.mrzLine2) el.mrzLine2.textContent = line2;
-
-    // Live SHA-256 Enclave Hash
-    computeSha256Hex(card).then((hex) => {
-      if (card !== activeCard()) return;
-      state.lastShaHex = hex;
-      if (el.cardShaHash) {
-        el.cardShaHash.textContent = `${hex.slice(0, 16)}…${hex.slice(-8)}`;
-        el.cardShaHash.title = hex;
-      }
-    });
 
     // Signatures, Solar Map & Wallet Deck
     renderSignaturePadCanvas();
@@ -3170,10 +2898,10 @@
       ctx.fillStyle = stripeGrad;
       ctx.fillRect(18, 44, W - 36, 70);
 
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.58)';
       ctx.font = '600 14px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('AEROPASS ISO/IEC 7810 • ICAO 9303 EXECUTIVE CREDENTIAL', W - 64, 84);
+      ctx.fillText('AEROPASS • DIGITAL IDENTITY CARD', W - 64, 84);
       ctx.textAlign = 'left';
 
       // Official Holder Records Band
@@ -3206,8 +2934,8 @@
       drawRec(t.bioEmergency, card.emergency, 88, 236, 400);
       drawRec(t.bioAddress, card.address, 520, 236, 620);
 
-      // Verification Row: Large Foil Signature + EMV Chip & SHA-256
-      drawRoundedRectPath(ctx, 64, 306, 636, 278, 22);
+      // Full-width signature panel keeps the reverse side simple and readable.
+      drawRoundedRectPath(ctx, 64, 306, W - 128, 422, 22);
       ctx.fillStyle = isLight ? 'rgba(9, 13, 24, 0.88)' : 'rgba(0, 0, 0, 0.36)';
       ctx.fill();
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -3219,82 +2947,21 @@
 
       ctx.fillStyle = theme.accent;
       ctx.textAlign = 'right';
-      ctx.fillText(t[ink.labelKey] || 'FOIL INK', 676, 338);
+      ctx.fillText(t[ink.labelKey] || 'FOIL INK', W - 88, 338);
       ctx.textAlign = 'left';
 
       const sigTmp = document.createElement('canvas');
-      sigTmp.width = Math.round(588 * SCALE);
-      sigTmp.height = Math.round(170 * SCALE);
+      sigTmp.width = Math.round(1040 * SCALE);
+      sigTmp.height = Math.round(270 * SCALE);
       drawStrokesSmooth(sigTmp.getContext('2d'), card.signatureStrokes, sigTmp.width, sigTmp.height, ink, 4.2 * SCALE);
-      ctx.drawImage(sigTmp, 88, 360, 588, 170);
+      ctx.drawImage(sigTmp, 88, 360, W - 176, 270);
 
       ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
       ctx.font = '600 15px "JetBrains Mono", monospace';
-      ctx.fillText(card.name || '—', 88, 566, 320);
+      ctx.fillText(card.name || '—', 88, 690, 500);
       ctx.textAlign = 'right';
-      ctx.fillText(card.idNumber || '—', 676, 566, 260);
+      ctx.fillText(card.idNumber || '—', W - 88, 690, 300);
       ctx.textAlign = 'left';
-
-      // Right Panel: Biometric EMV Chip + Live SHA-256
-      drawRoundedRectPath(ctx, 724, 306, W - 788, 278, 22);
-      ctx.fillStyle = isLight ? 'rgba(9, 13, 24, 0.88)' : 'rgba(0, 0, 0, 0.36)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-      ctx.stroke();
-
-      const cx = 752;
-      const cy = 334;
-      drawRoundedRectPath(ctx, cx, cy, 108, 82, 14);
-      const chipGrad = ctx.createLinearGradient(cx, cy, cx + 108, cy + 82);
-      chipGrad.addColorStop(0, '#FDE68A');
-      chipGrad.addColorStop(0.5, '#D97706');
-      chipGrad.addColorStop(1, '#FEF3C7');
-      ctx.fillStyle = chipGrad;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.42)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(cx + 26, cy + 16, 56, 50);
-
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '700 17px "JetBrains Mono", monospace';
-      ctx.fillText(t.chipTitle, cx + 130, cy + 36, 260);
-      ctx.fillStyle = theme.accent;
-      ctx.font = '600 14px "JetBrains Mono", monospace';
-      ctx.fillText('CRYPTO SHA-256', cx + 130, cy + 62);
-
-      drawRoundedRectPath(ctx, 752, 444, W - 844, 114, 14);
-      ctx.fillStyle = 'rgba(3, 5, 10, 0.78)';
-      ctx.fill();
-      ctx.fillStyle = theme.accent;
-      ctx.font = '700 13px "JetBrains Mono", monospace';
-      ctx.fillText(t.backHashLabel, 772, 474);
-      ctx.fillStyle = '#E2E8F0';
-      ctx.font = '600 17px "JetBrains Mono", monospace';
-      const hex = state.lastShaHex || 'COMPUTING';
-      ctx.fillText(hex.slice(0, 20), 772, 508);
-      ctx.fillText(hex.slice(20, 40), 772, 536);
-
-      // Machine Readable Zone (Justified 44-char ICAO MRZ)
-      drawRoundedRectPath(ctx, 64, 606, W - 128, 122, 20);
-      ctx.fillStyle = isLight ? 'rgba(9, 13, 24, 0.9)' : 'rgba(0, 0, 0, 0.4)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.stroke();
-
-      ctx.fillStyle = card.material === 'obsidian' && !theme.isCustom ? 'rgba(226, 192, 125, 0.85)' : 'rgba(226, 232, 240, 0.82)';
-      ctx.font = '600 26px "JetBrains Mono", monospace';
-      const mrzLeft = 96;
-      const mrzSpan = W - 192;
-      const drawSpreadLine = (text, yPos) => {
-        const chars = Array.from(text || '');
-        if (chars.length <= 1) return;
-        const step = mrzSpan / chars.length;
-        chars.forEach((ch, idx) => {
-          ctx.fillText(ch, mrzLeft + idx * step, yPos);
-        });
-      };
-      drawSpreadLine(state.lastMrz1, 656);
-      drawSpreadLine(state.lastMrz2, 700);
     }
 
     ctx.restore();
