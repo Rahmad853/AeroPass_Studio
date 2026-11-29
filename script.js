@@ -337,7 +337,7 @@
       qrHintNeedsHosting: 'Local preview only: set a public HTTP(S) Share Base URL before scanning from another device.',
       qrEnlargeLabel: 'Enlarge QR for scanning',
       qrDialogTitle: 'Scan QR code',
-      qrDialogHint: 'Show this enlarged QR to another device camera.',
+      qrDialogHint: 'Use this larger QR at high screen brightness; keep the whole code visible to the other camera.',
       qrDialogClose: 'Close',
       qrHintOverflow: 'Payload exceeds the 520-byte Version 15-L limit; shorten the link or shared details.',
       qrHintInvalid: 'Check the share base or destination URL; use a valid HTTP(S) URL.',
@@ -458,7 +458,7 @@
       qrHintNeedsHosting: 'Pratinjau lokal: isi URL Dasar Berbagi publik HTTP(S) agar bisa dipindai perangkat lain.',
       qrEnlargeLabel: 'Perbesar QR untuk dipindai',
       qrDialogTitle: 'Pindai Kode QR',
-      qrDialogHint: 'Tampilkan QR besar ini ke kamera perangkat lain.',
+      qrDialogHint: 'Gunakan QR besar ini dengan kecerahan layar tinggi; pastikan seluruh kode terlihat oleh kamera lain.',
       qrDialogClose: 'Tutup',
       qrHintOverflow: 'Payload melebihi batas 520 byte Versi 15-L; persingkat tautan atau detail berbagi.',
       qrHintInvalid: 'Periksa URL dasar berbagi atau tujuan; gunakan URL HTTP(S) yang valid.',
@@ -579,7 +579,7 @@
       qrHintNeedsHosting: 'ローカルプレビューです。他の端末でスキャンするには公開HTTP(S)共有URLを設定してください。',
       qrEnlargeLabel: 'スキャン用にQRを拡大',
       qrDialogTitle: 'QRコードをスキャン',
-      qrDialogHint: '拡大したQRコードを別の端末のカメラに向けてください。',
+      qrDialogHint: '画面の明るさを上げ、QR全体を別の端末のカメラに見せてください。',
       qrDialogClose: '閉じる',
       qrHintOverflow: 'ペイロードがバージョン15-Lの上限520バイトを超えています。リンクまたは共有情報を短くしてください。',
       qrHintInvalid: '共有ベースURLまたはリンク先を確認し、有効なHTTP(S) URLを入力してください。',
@@ -704,6 +704,7 @@
     lang: 'en',
     deck: [],
     activeIndex: 0,
+    isSharedView: false,
     isLiveSync: true,
     scrubMinutes: 0,
     isFlipped: false,
@@ -838,6 +839,7 @@
     }
 
     let restoredFromStorage = false;
+    let sharedCardLoaded = false;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -863,7 +865,8 @@
     if (sharedParam) {
       try {
         const shared = decodeSharedPayload(sharedParam);
-        if (shared) {
+        if (shared && typeof shared.n === 'string') {
+          sharedCardLoaded = true;
           const card = activeCard();
           if (typeof shared.n === 'string') card.name = shared.n;
           if (typeof shared.r === 'string') card.role = shared.r;
@@ -891,6 +894,7 @@
       }
     }
 
+    state.isSharedView = sharedCardLoaded;
     state.identityGenerationFailed = migrateIdentityNumbers();
   }
 
@@ -3660,6 +3664,7 @@
 
   function init() {
     loadInitialState();
+    document.body.classList.toggle('shared-card-view', state.isSharedView);
     setupGyroscopeAvailability();
     bindSignaturePadEvents();
     bindAllEvents();

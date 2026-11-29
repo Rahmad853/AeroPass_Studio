@@ -2054,7 +2054,7 @@ body.material-theme-obsidian .stage-ambient-glow {
 }
 
 .qr-enlarge-dialog {
-  width: min(92vw, 420px);
+  width: min(94vw, 620px);
   max-width: calc(100vw - 24px);
   max-height: 90vh;
   padding: 0;
@@ -2106,7 +2106,7 @@ body.material-theme-obsidian .stage-ambient-glow {
 
 #qr-enlarge-canvas {
   display: block;
-  width: min(78vw, 360px);
+  width: min(90vw, 560px);
   max-width: 100%;
   height: auto;
   image-rendering: pixelated;
@@ -2751,5 +2751,58 @@ body.stage-mode-active #btn-stage-mode {
 
   body.stage-mode-active .card-perspective-shell {
     --card-scale: 0.49;
+  }
+}
+
+body.shared-card-view {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body.shared-card-view .topbar,
+body.shared-card-view #control-panel,
+body.shared-card-view .stage-hud-top,
+body.shared-card-view .stage-footer-dock,
+body.shared-card-view .toast,
+body.shared-card-view .stage-grid-bg {
+  display: none !important;
+}
+
+body.shared-card-view .studio-workspace,
+body.shared-card-view #stage-viewport {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+}
+
+body.shared-card-view .studio-workspace {
+  overflow: hidden;
+}
+
+body.shared-card-view #stage-viewport {
+  flex: 1 1 100%;
+  padding: 0;
+}
+
+body.shared-card-view .card-perspective-shell {
+  --card-scale: 1;
+  transform: scale(var(--card-scale));
+}
+
+@media (max-width: 640px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.56;
+  }
+}
+
+@media (max-width: 430px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.52;
+  }
+}
+
+@media (max-width: 375px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.47;
   }
 }
