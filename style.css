@@ -816,6 +816,28 @@ select {
   color: #FBBF24;
 }
 
+.qr-enlarge-btn {
+  align-self: flex-start;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(226, 192, 125, 0.35);
+  border-radius: 7px;
+  background: rgba(226, 192, 125, 0.08);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 10px;
+  cursor: zoom-in;
+}
+
+.qr-enlarge-btn:hover:not(:disabled) {
+  background: rgba(226, 192, 125, 0.16);
+}
+
+.qr-enlarge-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* Module 03: Solar Scrubber */
 .scrubber-box {
   background: var(--bg-input);
@@ -1285,9 +1307,9 @@ body.material-theme-obsidian .stage-ambient-glow {
 
 .card-perspective-shell {
   perspective: 1600px;
-  transform-style: preserve-3d;
+  transform-style: flat;
   --card-scale: 1;
-  transform: scale(var(--card-scale));
+  transform: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1299,9 +1321,12 @@ body.material-theme-obsidian .stage-ambient-glow {
 
   width: 620px;
   height: 390px;
-  transform-style: preserve-3d;
-  will-change: transform;
+  transform-style: flat;
   transition: opacity 0.18s ease;
+}
+
+.card-tilt-wrapper.is-tilting {
+  transform-style: preserve-3d;
 }
 
 .card-tilt-wrapper.is-swapping {
@@ -1357,7 +1382,7 @@ body.material-theme-obsidian .stage-ambient-glow {
 }
 
 .aeropass-card.card-face.card-front {
-  transform: rotateY(0deg);
+  transform: none;
   grid-template-rows: 32px minmax(0, 1fr) 140px;
   row-gap: 8px;
 }
@@ -1668,14 +1693,14 @@ body.material-theme-obsidian .stage-ambient-glow {
 
 .card-layer-2 {
   transform: none;
-  transform-style: preserve-3d;
+  transform-style: flat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .card-layer-3 {
   transform: none;
-  transform-style: preserve-3d;
+  transform-style: flat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -1749,7 +1774,7 @@ body.material-theme-obsidian .stage-ambient-glow {
   min-height: 0;
   position: relative;
   z-index: 5;
-  transform-style: preserve-3d;
+  transform-style: flat;
 }
 
 .left-identity-col {
@@ -1868,7 +1893,7 @@ body.material-theme-obsidian .stage-ambient-glow {
   letter-spacing: -0.025em;
   line-height: 1.12;
   color: #F8FAFC;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  text-shadow: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1927,7 +1952,7 @@ body.material-theme-obsidian .stage-ambient-glow {
   height: 140px;
   position: relative;
   z-index: 4;
-  transform-style: preserve-3d;
+  transform-style: flat;
 }
 
 .solar-panel {
@@ -1976,7 +2001,6 @@ body.material-theme-obsidian .stage-ambient-glow {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateZ(calc(var(--depth-scale) * 0.45));
 }
 
 #solar-map-canvas {
@@ -1992,13 +2016,26 @@ body.material-theme-obsidian .stage-ambient-glow {
   width: 140px;
   height: 140px;
   padding: 5px;
+  border: 0;
   border-radius: 12px;
   background: #F8FAFC;
+  color: inherit;
+  font: inherit;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
   display: grid;
   place-items: center;
   position: relative;
-  transform: translateZ(calc(var(--depth-scale) * 0.8));
+  cursor: zoom-in;
+}
+
+.qr-panel:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 3px;
+}
+
+.qr-panel:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .qr-viewfinder {
@@ -2014,6 +2051,75 @@ body.material-theme-obsidian .stage-ambient-glow {
   height: 130px;
   display: block;
   image-rendering: pixelated;
+}
+
+.qr-enlarge-dialog {
+  width: min(92vw, 420px);
+  max-width: calc(100vw - 24px);
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(226, 192, 125, 0.45);
+  border-radius: 18px;
+  background: #F8FAFC;
+  color: #0F172A;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.qr-enlarge-dialog::backdrop {
+  background: rgba(3, 6, 12, 0.82);
+  backdrop-filter: blur(7px);
+}
+
+.qr-enlarge-dialog-content {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 22px;
+}
+
+.qr-enlarge-dialog-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.qr-enlarge-dialog-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.qr-dialog-close {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#qr-enlarge-canvas {
+  display: block;
+  width: min(78vw, 360px);
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.qr-enlarge-dialog-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .vf-corner {
@@ -2158,7 +2264,7 @@ body.material-theme-obsidian .stage-ambient-glow {
   min-height: 0;
   position: relative;
   z-index: 5;
-  transform-style: preserve-3d;
+  transform-style: flat;
 }
 
 .back-signature-panel,
@@ -2517,6 +2623,7 @@ body.stage-mode-active #control-panel {
 
 body.stage-mode-active .card-perspective-shell {
   --card-scale: 1.12;
+  transform: scale(var(--card-scale));
 }
 
 body.stage-mode-active #btn-stage-mode {
@@ -2531,6 +2638,7 @@ body.stage-mode-active #btn-stage-mode {
 @media (max-width: 1180px) {
   .card-perspective-shell {
     --card-scale: 0.82;
+    transform: scale(var(--card-scale));
   }
 
   body.stage-mode-active .card-perspective-shell {
@@ -2598,6 +2706,7 @@ body.stage-mode-active #btn-stage-mode {
 @media (max-width: 640px) {
   .card-perspective-shell {
     --card-scale: 0.56;
+    transform: scale(var(--card-scale));
   }
 
   body.stage-mode-active .card-perspective-shell {
@@ -2626,6 +2735,7 @@ body.stage-mode-active #btn-stage-mode {
 @media (max-width: 430px) {
   .card-perspective-shell {
     --card-scale: 0.52;
+    transform: scale(var(--card-scale));
   }
 
   body.stage-mode-active .card-perspective-shell {
@@ -2636,6 +2746,7 @@ body.stage-mode-active #btn-stage-mode {
 @media (max-width: 375px) {
   .card-perspective-shell {
     --card-scale: 0.47;
+    transform: scale(var(--card-scale));
   }
 
   body.stage-mode-active .card-perspective-shell {

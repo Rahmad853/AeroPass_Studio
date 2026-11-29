@@ -182,8 +182,8 @@
               <div class="field-row">
                 <div class="field-group">
                   <label for="input-id" data-i18n="labelId">Identity Number</label>
-                  <input id="input-id" type="text" value="IDN-60900125005" maxlength="24" autocomplete="off"
-                    spellcheck="false">
+                  <input id="input-id" type="text" value="" maxlength="24" autocomplete="off"
+                    spellcheck="false" readonly aria-readonly="true">
                 </div>
                 <div class="field-group">
                   <label for="input-origin" data-i18n="labelOrigin">Origin / Base</label>
@@ -211,7 +211,7 @@
                   <button class="qr-mode-btn active" type="button" data-qr-mode="live"
                     data-i18n="qrModeLive">Live 3D Card</button>
                   <button class="qr-mode-btn" type="button" data-qr-mode="contact"
-                    data-i18n="qrModeContact">Contact (MECARD)</button>
+                    data-i18n="qrModeContact">WhatsApp Chat</button>
                   <button class="qr-mode-btn" type="button" data-qr-mode="url"
                     data-i18n="qrModeUrl">URL Link</button>
                 </div>
@@ -228,6 +228,9 @@
                     spellcheck="false" placeholder="https://mpyrahmad.my.id">
                 </div>
                 <span id="qr-payload-hint" class="field-hint"></span>
+                <button id="btn-enlarge-qr" class="qr-enlarge-btn" type="button" data-i18n="qrEnlargeLabel">
+                  Enlarge QR for scanning
+                </button>
               </div>
             </div>
           </div>
@@ -439,7 +442,7 @@
                     <div class="bio-meta-grid-2x2">
                       <div class="bio-meta-cell">
                         <span class="bio-micro-label" data-i18n="bioIdNum">ID NUMBER</span>
-                        <span id="card-display-id" class="bio-meta-val">IDN-60900125005</span>
+                        <span id="card-display-id" class="bio-meta-val"></span>
                       </div>
                       <div class="bio-meta-cell">
                         <span class="bio-micro-label" data-i18n="bioPhone">PHONE / WA</span>
@@ -469,15 +472,16 @@
                     </div>
                   </div>
 
-                  <div class="qr-panel card-layer-3" title="Precision Biometric QR Link">
-                    <div class="qr-viewfinder">
+                  <button id="qr-panel" class="qr-panel card-layer-3" type="button"
+                    data-i18n-aria-label="qrEnlargeLabel" title="Click to enlarge QR code">
+                    <span class="qr-viewfinder">
                       <span class="vf-corner vf-tl" aria-hidden="true"></span>
                       <span class="vf-corner vf-tr" aria-hidden="true"></span>
                       <span class="vf-corner vf-bl" aria-hidden="true"></span>
                       <span class="vf-corner vf-br" aria-hidden="true"></span>
                       <canvas id="qr-canvas" width="450" height="450"></canvas>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 </div>
               </div>
 
@@ -535,7 +539,7 @@
                     </div>
                     <div class="back-sig-meta">
                       <span id="back-owner-meta" class="back-meta-text">Abd. Rahmad</span>
-                      <span id="back-id-meta" class="back-meta-text">IDN-60900125005</span>
+                      <span id="back-id-meta" class="back-meta-text"></span>
                     </div>
                   </div>
 
@@ -611,6 +615,17 @@
       </div>
     </section>
   </main>
+
+  <dialog id="qr-enlarge-dialog" class="qr-enlarge-dialog" aria-labelledby="qr-enlarge-title">
+    <div class="qr-enlarge-dialog-content">
+      <div class="qr-enlarge-dialog-header">
+        <h2 id="qr-enlarge-title" data-i18n="qrDialogTitle">Scan QR Code</h2>
+        <button id="btn-close-qr" class="qr-dialog-close" type="button" data-i18n="qrDialogClose">Close</button>
+      </div>
+      <canvas id="qr-enlarge-canvas" width="600" height="600"></canvas>
+      <p data-i18n="qrDialogHint">Show this enlarged QR to another device camera.</p>
+    </div>
+  </dialog>
 
   <script src="./script.js"></script>
 </body>

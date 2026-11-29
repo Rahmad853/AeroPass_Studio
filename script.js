@@ -268,7 +268,7 @@
       sideTabBack: 'Back Side',
       labelQrMode: 'QR Code Payload Mode',
       qrModeLive: 'Live 3D Card',
-      qrModeContact: 'Contact (MECARD)',
+      qrModeContact: 'WhatsApp Chat',
       qrModeUrl: 'URL Link',
       labelShareBase: 'Share Base URL (optional)',
       labelPhotoUrl: 'Shared Portrait URL / File',
@@ -329,11 +329,16 @@
       bioExpiry: 'VALID THRU',
       stageHint: 'MOVE POINTER TO TILT • [F] FLIP CARD • [H] STAGE VIEW',
       qrScanUrl: 'SCAN LINK',
-      qrHintContact: 'Contact MECARD mode • {bytes}/520 UTF-8 bytes • V{version}-L',
-      qrHintContactTrimmed: 'Contact MECARD mode • {bytes}/520 UTF-8 bytes • V{version}-L',
+      qrHintContact: 'WhatsApp chat link • {bytes}/520 UTF-8 bytes • V{version}-L',
+      qrHintContactTrimmed: 'WhatsApp chat link • {bytes}/520 UTF-8 bytes • V{version}-L',
+      qrHintPhone: 'Enter a WhatsApp number with country code (8–15 digits) in Phone / WA.',
       qrHintUrl: 'URL Link mode • {bytes}/520 UTF-8 bytes • V{version}-L',
       qrHintLive: 'Live 3D card link • {bytes}/520 UTF-8 bytes • V{version}-L',
       qrHintNeedsHosting: 'Local preview only: set a public HTTP(S) Share Base URL before scanning from another device.',
+      qrEnlargeLabel: 'Enlarge QR for scanning',
+      qrDialogTitle: 'Scan QR code',
+      qrDialogHint: 'Show this enlarged QR to another device camera.',
+      qrDialogClose: 'Close',
       qrHintOverflow: 'Payload exceeds the 520-byte Version 15-L limit; shorten the link or shared details.',
       qrHintInvalid: 'Check the share base or destination URL; use a valid HTTP(S) URL.',
       qrHintEmpty: 'Link empty — using default https://mpyrahmad.my.id',
@@ -357,6 +362,7 @@
       toastWalletLimit: 'Wallet Deck limit reached (max 4 cards).',
       toastWalletDeleted: 'Active card removed from Wallet Deck.',
       toastWalletMin: 'At least 1 identity card must remain in the deck.',
+      toastIdGenerationError: 'Could not generate a unique ID. Please try again.',
       toastGyroOn: 'Device gyroscope tilt enabled.',
       toastGyroUnsupported: 'Gyroscope requires a mobile touch device.',
       defaultNewLabel: 'Custom ID'
@@ -383,7 +389,7 @@
       sideTabBack: 'Sisi Belakang',
       labelQrMode: 'Mode Isi QR Code',
       qrModeLive: 'Kartu 3D Langsung',
-      qrModeContact: 'Kontak (MECARD)',
+      qrModeContact: 'Chat WhatsApp',
       qrModeUrl: 'Tautan URL',
       labelShareBase: 'URL Dasar Berbagi (opsional)',
       labelPhotoUrl: 'URL / File Foto Bersama',
@@ -444,11 +450,16 @@
       bioExpiry: 'BERLAKU HINGGA',
       stageHint: 'GERAKKAN KURSOR UNTUK MIRING • [F] BALIK KARTU • [H] MODE PANGGUNG',
       qrScanUrl: 'PINDAI LINK',
-      qrHintContact: 'Mode Kontak MECARD • {bytes}/520 byte UTF-8 • V{version}-L',
-      qrHintContactTrimmed: 'Kontak MECARD • {bytes}/520 byte UTF-8 • V{version}-L',
+      qrHintContact: 'Tautan chat WhatsApp • {bytes}/520 byte UTF-8 • V{version}-L',
+      qrHintContactTrimmed: 'Tautan chat WhatsApp • {bytes}/520 byte UTF-8 • V{version}-L',
+      qrHintPhone: 'Masukkan nomor WhatsApp dengan kode negara (8–15 digit) pada Telepon / WA.',
       qrHintUrl: 'Mode Tautan URL • {bytes}/520 byte UTF-8 • V{version}-L',
       qrHintLive: 'Tautan kartu 3D langsung • {bytes}/520 byte UTF-8 • V{version}-L',
       qrHintNeedsHosting: 'Pratinjau lokal: isi URL Dasar Berbagi publik HTTP(S) agar bisa dipindai perangkat lain.',
+      qrEnlargeLabel: 'Perbesar QR untuk dipindai',
+      qrDialogTitle: 'Pindai Kode QR',
+      qrDialogHint: 'Tampilkan QR besar ini ke kamera perangkat lain.',
+      qrDialogClose: 'Tutup',
       qrHintOverflow: 'Payload melebihi batas 520 byte Versi 15-L; persingkat tautan atau detail berbagi.',
       qrHintInvalid: 'Periksa URL dasar berbagi atau tujuan; gunakan URL HTTP(S) yang valid.',
       qrHintEmpty: 'Link kosong — memakai bawaan https://mpyrahmad.my.id',
@@ -472,6 +483,7 @@
       toastWalletLimit: 'Batas Dompet Identitas tercapai (maks 4 kartu).',
       toastWalletDeleted: 'Kartu aktif dihapus dari Dompet Identitas.',
       toastWalletMin: 'Minimal 1 kartu identitas harus tersimpan.',
+      toastIdGenerationError: 'ID unik tidak dapat dibuat. Silakan coba lagi.',
       toastGyroOn: 'Sensor kemiringan giroskop diaktifkan.',
       toastGyroUnsupported: 'Giroskop hanya tersedia di perangkat sentuh seluler.',
       defaultNewLabel: 'ID Kustom'
@@ -498,7 +510,7 @@
       sideTabBack: '裏面',
       labelQrMode: 'QRコードモード',
       qrModeLive: 'ライブ3Dカード',
-      qrModeContact: '連絡先 (MECARD)',
+      qrModeContact: 'WhatsAppチャット',
       qrModeUrl: 'URLリンク',
       labelShareBase: '共有ベースURL（任意）',
       labelPhotoUrl: '共有ポートレートURL / ファイル',
@@ -559,11 +571,16 @@
       bioExpiry: '有効期限',
       stageHint: 'ポインターで傾き操作 • [F] カード反転 • [H] ステージ表示',
       qrScanUrl: 'リンク読取',
-      qrHintContact: '連絡先 MECARD • {bytes}/520 UTF-8バイト • V{version}-L',
-      qrHintContactTrimmed: '連絡先 MECARD • {bytes}/520 UTF-8バイト • V{version}-L',
+      qrHintContact: 'WhatsAppチャットリンク • {bytes}/520 UTF-8バイト • V{version}-L',
+      qrHintContactTrimmed: 'WhatsAppチャットリンク • {bytes}/520 UTF-8バイト • V{version}-L',
+      qrHintPhone: '電話 / WA に国番号付きWhatsApp番号（8～15桁）を入力してください。',
       qrHintUrl: 'URLリンク • {bytes}/520 UTF-8バイト • V{version}-L',
       qrHintLive: 'ライブ3Dカードリンク • {bytes}/520 UTF-8バイト • V{version}-L',
       qrHintNeedsHosting: 'ローカルプレビューです。他の端末でスキャンするには公開HTTP(S)共有URLを設定してください。',
+      qrEnlargeLabel: 'スキャン用にQRを拡大',
+      qrDialogTitle: 'QRコードをスキャン',
+      qrDialogHint: '拡大したQRコードを別の端末のカメラに向けてください。',
+      qrDialogClose: '閉じる',
       qrHintOverflow: 'ペイロードがバージョン15-Lの上限520バイトを超えています。リンクまたは共有情報を短くしてください。',
       qrHintInvalid: '共有ベースURLまたはリンク先を確認し、有効なHTTP(S) URLを入力してください。',
       qrHintEmpty: 'URL未入力 — https://mpyrahmad.my.id を使用',
@@ -587,6 +604,7 @@
       toastWalletLimit: 'ウォレットの上限 (最大4枚) に達しました。',
       toastWalletDeleted: '選択中のIDカードを削除しました。',
       toastWalletMin: '最低1枚のIDカードが必要です。',
+      toastIdGenerationError: '一意のIDを生成できませんでした。もう一度お試しください。',
       toastGyroOn: 'ジャイロセンサーが有効になりました。',
       toastGyroUnsupported: 'ジャイロはモバイル端末でご利用いただけます。',
       defaultNewLabel: 'カスタムID'
@@ -609,7 +627,7 @@
         label: 'Personal Global ID',
         name: 'Abd. Rahmad',
         role: 'Software Engineer & Architect',
-        idNumber: 'IDN-60900125005',
+        idNumber: '',
         origin: 'IDN • MAKASSAR',
         phone: '+62 811-4409-2030',
         email: 'rahmad@aeropass.studio',
@@ -710,11 +728,53 @@
     isDrawingSig: false,
     currentStroke: null,
     avatarCache: new Map(),
-    toastTimer: null
+    toastTimer: null,
+    identityGenerationFailed: false
   };
 
   function activeCard() {
     return state.deck[state.activeIndex] || state.deck[0];
+  }
+
+  const GENERATED_ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  function generateUniqueIdentityNumber() {
+    if (!window.crypto || typeof window.crypto.getRandomValues !== 'function') return '';
+
+    const existingIds = new Set(state.deck.map((card) => card.idNumber.toUpperCase()));
+    const randomBytes = new Uint8Array(8);
+
+    for (let attempt = 0; attempt < 32; attempt += 1) {
+      window.crypto.getRandomValues(randomBytes);
+      const suffix = Array.from(randomBytes, (value) => GENERATED_ID_ALPHABET[value & 31]).join('');
+      if (/[A-Z]/.test(suffix) && /\d/.test(suffix)) {
+        const candidate = `AP-${suffix}`;
+        if (!existingIds.has(candidate)) return candidate;
+      }
+    }
+
+    return '';
+  }
+
+  function migrateIdentityNumbers() {
+    let changed = false;
+    let failed = false;
+
+    state.deck.forEach((card) => {
+      if (card.idNumber.trim() && !/^IDN-\d{11}$/i.test(card.idNumber)) return;
+
+      card.idNumber = '';
+      const generatedId = generateUniqueIdentityNumber();
+      if (generatedId) {
+        card.idNumber = generatedId;
+      } else {
+        failed = true;
+      }
+      changed = true;
+    });
+
+    if (changed) saveDeckToStorage();
+    return failed;
   }
 
   function sanitizeCard(raw, idx) {
@@ -724,7 +784,7 @@
       label: typeof raw?.label === 'string' ? raw.label : `ID Card 0${idx + 1}`,
       name: typeof raw?.name === 'string' ? raw.name : def.name,
       role: typeof raw?.role === 'string' ? raw.role : '',
-      idNumber: typeof raw?.idNumber === 'string' ? raw.idNumber : '',
+      idNumber: typeof raw?.idNumber === 'string' ? raw.idNumber.trim() : '',
       origin: typeof raw?.origin === 'string' ? raw.origin : '',
       phone: typeof raw?.phone === 'string' ? raw.phone : def.phone,
       email: typeof raw?.email === 'string' ? raw.email : def.email,
@@ -830,6 +890,8 @@
         // Ignore invalid shared links
       }
     }
+
+    state.identityGenerationFailed = migrateIdentityNumbers();
   }
 
   function encodeSharedPayload(card) {
@@ -908,6 +970,11 @@
     qrUrlFieldWrap: document.getElementById('qr-url-field-wrap'),
     inputUrl: document.getElementById('input-url'),
     qrPayloadHint: document.getElementById('qr-payload-hint'),
+    btnEnlargeQr: document.getElementById('btn-enlarge-qr'),
+    qrPanel: document.getElementById('qr-panel'),
+    qrDialog: document.getElementById('qr-enlarge-dialog'),
+    qrEnlargeCanvas: document.getElementById('qr-enlarge-canvas'),
+    btnCloseQr: document.getElementById('btn-close-qr'),
 
     selectCity: document.getElementById('select-city'),
     displayScrubberTime: document.getElementById('display-scrubber-time'),
@@ -1188,11 +1255,9 @@
 
   const QR_UTF8_ENCODER = new TextEncoder();
 
-  function cleanMecardField(value) {
-    return String(value || '')
-      .replace(/[;:\r\n\\]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+  function getWhatsAppNumberDigits(value) {
+    const digits = String(value || '').replace(/\D/g, '');
+    return /^[1-9]\d{7,14}$/.test(digits) ? digits : '';
   }
 
   function buildShareUrl(card) {
@@ -1221,7 +1286,7 @@
     return url.href;
   }
 
-  // Three QR modes: shareable live identity URL, offline MECARD, or a destination URL.
+  // Three QR modes: shareable live identity URL, WhatsApp chat, or a destination URL.
   function buildQrPayloadDetails(card) {
     const mode = ['live', 'url'].includes(card?.qrMode) ? card.qrMode : 'contact';
     if (mode === 'live') {
@@ -1245,13 +1310,11 @@
       };
     }
 
-    const name = cleanMecardField(card?.name);
-    const tel = cleanMecardField(card?.phone);
-    const email = cleanMecardField(card?.email);
-
-    const payload = email
-      ? `MECARD:N:${name};TEL:${tel};EMAIL:${email};;`
-      : `MECARD:N:${name};TEL:${tel};;`;
+    const phoneDigits = getWhatsAppNumberDigits(card?.phone);
+    if (!phoneDigits) {
+      throw new TypeError('WhatsApp number must include its country code and contain 8–15 digits.');
+    }
+    const payload = `https://wa.me/${phoneDigits}`;
 
     return {
       mode: 'contact',
@@ -2169,6 +2232,10 @@
         node.textContent = t[k];
       }
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((node) => {
+      const key = node.getAttribute('data-i18n-aria-label');
+      if (key && t[key] !== undefined) node.setAttribute('aria-label', t[key]);
+    });
 
     if (el.stageModeLabel) {
       el.stageModeLabel.textContent = state.stageMode ? t.stageExit : t.stageEnter;
@@ -2471,18 +2538,24 @@
     } catch (error) {
       qrError = error instanceof RangeError
         ? 'overflow'
-        : window.location.protocol === 'file:' && !activeCard().shareBase.trim()
+        : card.qrMode === 'contact' && !getWhatsAppNumberDigits(card.phone)
+          ? 'phone'
+          : window.location.protocol === 'file:' && !card.shareBase.trim()
           ? 'hosting'
           : 'invalid';
       state.lastQrMatrix = null;
     }
     drawQrOnCanvas(el.qrCanvas, state.lastQrMatrix);
+    if (el.qrPanel) el.qrPanel.disabled = !state.lastQrMatrix;
+    if (el.btnEnlargeQr) el.btnEnlargeQr.disabled = !state.lastQrMatrix;
     if (el.qrPayloadHint) {
       let hintTemplate;
       if (qrError === 'hosting') {
         hintTemplate = t.qrHintNeedsHosting;
       } else if (qrError === 'overflow') {
         hintTemplate = t.qrHintOverflow;
+      } else if (qrError === 'phone') {
+        hintTemplate = t.qrHintPhone;
       } else if (qrError) {
         hintTemplate = t.qrHintInvalid;
       } else if (qrDetails.mode === 'live') {
@@ -2553,8 +2626,11 @@
     state.currentRotY += (state.targetRotY - state.currentRotY) * 0.14;
 
     if (el.cardTiltWrapper) {
-      el.cardTiltWrapper.style.transform =
-        `rotateX(${state.currentRotX.toFixed(2)}deg) rotateY(${state.currentRotY.toFixed(2)}deg)`;
+      const isTilting = Math.abs(state.currentRotX) > 0.01 || Math.abs(state.currentRotY) > 0.01;
+      el.cardTiltWrapper.classList.toggle('is-tilting', isTilting);
+      el.cardTiltWrapper.style.transform = isTilting
+        ? `rotateX(${state.currentRotX.toFixed(2)}deg) rotateY(${state.currentRotY.toFixed(2)}deg)`
+        : 'none';
     }
 
     const gx = 50 + state.pointerNormX * 42;
@@ -3343,7 +3419,6 @@
 
     bindField(el.inputName, 'name', true);
     bindField(el.inputRole, 'role', false);
-    bindField(el.inputId, 'idNumber', false);
     bindField(el.inputOrigin, 'origin', false);
     bindField(el.inputPhone, 'phone', false);
     bindField(el.inputEmail, 'email', false);
@@ -3364,7 +3439,7 @@
     el.tabBtnFront?.addEventListener('click', () => toggleCardFlip(false));
     el.tabBtnBack?.addEventListener('click', () => toggleCardFlip(true));
 
-    // Dual QR Code Mode Toggle (Contact MECARD | URL Link)
+    // QR Code Mode Toggle (WhatsApp Chat | URL Link)
     el.qrModeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextMode = ['live', 'url'].includes(btn.dataset.qrMode) ? btn.dataset.qrMode : 'contact';
@@ -3373,6 +3448,21 @@
         syncControlsFromActiveCard();
         renderCardAll();
       });
+    });
+    const openQrDialog = () => {
+      if (!state.lastQrMatrix || !el.qrEnlargeCanvas || !el.qrDialog) return;
+      drawQrOnCanvas(el.qrEnlargeCanvas, state.lastQrMatrix);
+      el.qrDialog.showModal();
+    };
+    el.btnEnlargeQr?.addEventListener('click', openQrDialog);
+    el.qrPanel?.addEventListener('click', openQrDialog);
+    el.btnCloseQr?.addEventListener('click', () => el.qrDialog?.close());
+    el.qrDialog?.addEventListener('cancel', (evt) => {
+      evt.preventDefault();
+      el.qrDialog.close();
+    });
+    el.qrDialog?.addEventListener('click', (evt) => {
+      if (evt.target === el.qrDialog) el.qrDialog.close();
     });
 
     // City / Timezone & Solar Scrubber
@@ -3477,6 +3567,12 @@
 
     // Global keyboard shortcuts (disabled while typing inside inputs/selects/textareas)
     window.addEventListener('keydown', (evt) => {
+      if (evt.key === 'Escape' && el.qrDialog?.open) {
+        evt.preventDefault();
+        el.qrDialog.close();
+        return;
+      }
+
       const active = document.activeElement;
       if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
         return;
@@ -3502,6 +3598,15 @@
         showToast(t.toastWalletLimit);
         return;
       }
+      if (!window.crypto || typeof window.crypto.getRandomValues !== 'function') {
+        showToast(t.toastIdGenerationError);
+        return;
+      }
+      const idNumber = generateUniqueIdentityNumber();
+      if (!idNumber) {
+        showToast(t.toastIdGenerationError);
+        return;
+      }
       const nextNum = state.deck.length + 1;
       const mats = ['obsidian', 'titanium', 'prism'];
       const cities = ['sanfrancisco', 'dubai', 'newyork', 'makassar'];
@@ -3511,9 +3616,9 @@
         label: `Identity #0${nextNum}`,
         name: `Holder #0${nextNum}`,
         role: 'Executive Director',
-        idNumber: `IDN-2026000${nextNum}099`,
+        idNumber,
         origin: CITY_CONFIG[cities[nextNum % cities.length]].country + ' • ' + CITY_CONFIG[cities[nextNum % cities.length]].name.toUpperCase(),
-        phone: '+1 415-890-010' + nextNum,
+        phone: activeCard().phone,
         email: `holder0${nextNum}@aeropass.studio`,
         dob: '10 JAN 1995',
         bloodType: 'AB+',
@@ -3570,6 +3675,9 @@
     }
 
     renderCardAll();
+    if (state.identityGenerationFailed) {
+      showToast((I18N[state.lang] || I18N.en).toastIdGenerationError);
+    }
 
     // Live 1-second clock & terminator refresh when Live Sync active
     window.setInterval(() => {
