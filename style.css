@@ -2806,3 +2806,21 @@ body.shared-card-view .card-perspective-shell {
     --card-scale: 0.47;
   }
 }
+
+@media (max-height: 430px) and (min-width: 641px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.82;
+  }
+}
+
+@media (max-height: 340px) and (min-width: 641px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.68;
+  }
+}
+
+@media (max-height: 280px) and (min-width: 641px) {
+  body.shared-card-view .card-perspective-shell {
+    --card-scale: 0.54;
+  }
+}
