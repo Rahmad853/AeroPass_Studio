@@ -2054,7 +2054,10 @@ body.material-theme-obsidian .stage-ambient-glow {
 }
 
 .qr-enlarge-dialog {
-  width: min(94vw, 620px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 760px);
   max-width: calc(100vw - 24px);
   max-height: 90vh;
   padding: 0;
@@ -2074,8 +2077,8 @@ body.material-theme-obsidian .stage-ambient-glow {
 .qr-enlarge-dialog-content {
   display: grid;
   justify-items: center;
-  gap: 18px;
-  padding: 22px;
+  gap: 10px;
+  padding: clamp(10px, 1.8vw, 18px);
 }
 
 .qr-enlarge-dialog-header {
@@ -2106,9 +2109,11 @@ body.material-theme-obsidian .stage-ambient-glow {
 
 #qr-enlarge-canvas {
   display: block;
-  width: min(90vw, 560px);
+  width: min(90vw, 700px, calc(90vh - 120px));
   max-width: 100%;
+  max-height: calc(90vh - 120px);
   height: auto;
+  aspect-ratio: 1;
   image-rendering: pixelated;
   border-radius: 4px;
   background: #FFFFFF;
