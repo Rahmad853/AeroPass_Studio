@@ -75,6 +75,13 @@ select {
   color: inherit;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-electric);
+  outline-offset: 2px;
+}
+
 .sr-only-input {
   position: absolute;
   width: 1px;
@@ -814,6 +821,16 @@ select {
 
 .field-hint.warn {
   color: #FBBF24;
+}
+
+.qr-privacy-note {
+  padding: 9px 10px;
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.08);
+  color: #FDE68A;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .qr-enlarge-btn {
@@ -1824,7 +1841,7 @@ body.material-theme-obsidian .stage-ambient-glow {
   color: #F8FAFC;
 }
 
-.portrait-verified-badge {
+.portrait-holder-badge {
   position: absolute;
   right: 7px;
   bottom: 7px;
@@ -2734,5 +2751,20 @@ body.shared-card-view .card-perspective-shell {
 @media (max-height: 280px) and (min-width: 641px) {
   body.shared-card-view .card-perspective-shell {
     --card-scale: 0.54;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-tilt-wrapper {
+    transform: none !important;
   }
 }

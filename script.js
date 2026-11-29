@@ -309,7 +309,7 @@
       btnFlipFront: 'Flip Card',
       btnFlipBack: 'Front Side',
       cardHeader: 'AEROPASS // EXECUTIVE IDENTITY',
-      portraitVerified: 'VERIFIED',
+      portraitHolder: 'HOLDER',
       frontSigLabel: 'SIGNATURE',
       skyDaylight: 'DAYLIGHT',
       skyTwilight: 'TWILIGHT',
@@ -338,6 +338,7 @@
       qrEnlargeLabel: 'Enlarge QR for scanning',
       qrDialogTitle: 'Scan QR code',
       qrDialogHint: 'Use this larger QR at high screen brightness; keep the whole code visible to the other camera.',
+      qrPrivacyNote: 'Card details encoded in Live QR links are not encrypted. Anyone with the link can view them, including address and emergency contact. Share only information you intend to make public.',
       qrDialogClose: 'Close',
       qrHintOverflow: 'Payload exceeds the 520-byte Version 15-L limit; shorten the link or shared details.',
       qrHintInvalid: 'Check the share base or destination URL; use a valid HTTP(S) URL.',
@@ -426,7 +427,7 @@
       btnFlipFront: 'Balik Kartu',
       btnFlipBack: 'Sisi Depan',
       cardHeader: 'AEROPASS // IDENTITAS EKSEKUTIF',
-      portraitVerified: 'VERIFIED',
+      portraitHolder: 'PEMEGANG',
       frontSigLabel: 'TANDA TANGAN',
       skyDaylight: 'SIANG',
       skyTwilight: 'SENJA',
@@ -455,6 +456,7 @@
       qrEnlargeLabel: 'Perbesar QR untuk dipindai',
       qrDialogTitle: 'Pindai Kode QR',
       qrDialogHint: 'Gunakan QR besar ini dengan kecerahan layar tinggi; pastikan seluruh kode terlihat oleh kamera lain.',
+      qrPrivacyNote: 'Detail kartu yang disandikan dalam tautan QR Live tidak dienkripsi. Siapa pun yang memiliki tautan dapat melihatnya, termasuk alamat dan kontak darurat. Bagikan hanya informasi yang memang ingin Anda publikasikan.',
       qrDialogClose: 'Tutup',
       qrHintOverflow: 'Payload melebihi batas 520 byte Versi 15-L; persingkat tautan atau detail berbagi.',
       qrHintInvalid: 'Periksa URL dasar berbagi atau tujuan; gunakan URL HTTP(S) yang valid.',
@@ -543,7 +545,7 @@
       btnFlipFront: 'カード反転',
       btnFlipBack: '表面へ戻る',
       cardHeader: 'AEROPASS // エグゼクティブID',
-      portraitVerified: '認証済',
+      portraitHolder: '所有者',
       frontSigLabel: '署名',
       skyDaylight: '昼間',
       skyTwilight: '薄明',
@@ -572,6 +574,7 @@
       qrEnlargeLabel: 'スキャン用にQRを拡大',
       qrDialogTitle: 'QRコードをスキャン',
       qrDialogHint: '画面の明るさを上げ、QR全体を別の端末のカメラに見せてください。',
+      qrPrivacyNote: 'Live QRリンクに含まれるカード情報は暗号化されません。リンクを知っている人は住所や緊急連絡先を含む情報を閲覧できます。公開してよい情報だけを共有してください。',
       qrDialogClose: '閉じる',
       qrHintOverflow: 'ペイロードがバージョン15-Lの上限520バイトを超えています。リンクまたは共有情報を短くしてください。',
       qrHintInvalid: '共有ベースURLまたはリンク先を確認し、有効なHTTP(S) URLを入力してください。',
@@ -635,56 +638,6 @@
         photoUrl: '',
         signatureStrokes: cloneStrokes(DEFAULT_SIGNATURE_STROKES)
       },
-      {
-        uid: 'id-card-02',
-        label: 'Demo Day Speaker ID',
-        name: 'Speaker #01 • Key Note',
-        role: 'Principal Hardware Architect',
-        idNumber: 'SPK-20260001088',
-        origin: 'JPN • TOKYO',
-        phone: '+81 90-8812-4020',
-        email: 'speaker01@aeropass.studio',
-        dob: '03 MAR 1992',
-        bloodType: 'A+',
-        expiry: '12 / 2026',
-        emergency: '+81 3-5550-0192',
-        address: 'Minato-ku Roppongi Hills 6-10-1, Tokyo',
-        url: 'https://mpyrahmad.my.id',
-        qrMode: 'live',
-        shareBase: '',
-        material: 'titanium',
-        customColor: '',
-        city: 'tokyo',
-        ink: 'cyan',
-        photoDataUrl: '',
-        photoUrl: '',
-        signatureStrokes: cloneStrokes(DEFAULT_SIGNATURE_STROKES)
-      },
-      {
-        uid: 'id-card-03',
-        label: 'University Student Pass',
-        name: 'Arif Pratama',
-        role: 'Informatics Engineering • Batch 2025',
-        idNumber: 'STU-20250410992',
-        origin: 'GBR • LONDON',
-        phone: '+44 7700 900412',
-        email: 'arif.pratama@aeropass.studio',
-        dob: '21 NOV 2003',
-        bloodType: 'B+',
-        expiry: '09 / 2029',
-        emergency: '+44 20 7946 0821',
-        address: '18 Bloomsbury Square, London WC1A',
-        url: 'https://mpyrahmad.my.id',
-        qrMode: 'live',
-        shareBase: '',
-        material: 'prism',
-        customColor: '',
-        city: 'london',
-        ink: 'chrome',
-        photoDataUrl: '',
-        photoUrl: '',
-        signatureStrokes: cloneStrokes(DEFAULT_SIGNATURE_STROKES)
-      }
     ];
   }
 
@@ -959,6 +912,7 @@
     qrUrlFieldWrap: document.getElementById('qr-url-field-wrap'),
     inputUrl: document.getElementById('input-url'),
     qrPayloadHint: document.getElementById('qr-payload-hint'),
+    qrPrivacyNote: document.getElementById('qr-privacy-note'),
     btnEnlargeQr: document.getElementById('btn-enlarge-qr'),
     qrPanel: document.getElementById('qr-panel'),
     qrDialog: document.getElementById('qr-enlarge-dialog'),
@@ -1463,7 +1417,7 @@
       ctx.stroke();
     }
 
-    // Subtle monogram stamp positioned bottom-left clear of the VERIFIED pill
+    // Subtle monogram stamp positioned bottom-left clear of the holder pill
     ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
     ctx.font = '700 22px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
@@ -1951,9 +1905,9 @@
       'btn.gyro': t.btnGyro,
       frontBrandTag: t.cardHeader,
       'card.header': t.cardHeader,
-      portraitVerified: t.portraitVerified,
+      portraitHolder: t.portraitHolder,
       frontSigLabel: t.frontSigLabel,
-      'card.verifiedSeal': t.portraitVerified,
+      'card.holderLabel': t.portraitHolder,
       bioFullName: t.bioFullName,
       bioRole: t.bioRole,
       bioIdNum: t.bioIdNum,
@@ -2044,7 +1998,9 @@
     if (el.valShimmer) el.valShimmer.textContent = `${state.shimmer}%`;
 
     el.materialButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.material === card.material);
+      const selected = btn.dataset.material === card.material;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
 
     const activeHex = normalizeHexColor(card.customColor);
@@ -2073,27 +2029,38 @@
       el.colorPickerPill.classList.toggle('active', Boolean(activeHex));
     }
     el.colorPresetDots.forEach((btn) => {
-      btn.classList.toggle('active', normalizeHexColor(btn.dataset.color) === activeHex && Boolean(activeHex));
+      const selected = normalizeHexColor(btn.dataset.color) === activeHex && Boolean(activeHex);
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
 
     el.inkButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.ink === card.ink);
+      const selected = btn.dataset.ink === card.ink;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
 
     el.langButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      const selected = btn.dataset.lang === state.lang;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
 
     const activeQrMode = ['live', 'url'].includes(card.qrMode) ? card.qrMode : 'contact';
     el.qrModeButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.qrMode === activeQrMode);
+      const selected = btn.dataset.qrMode === activeQrMode;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
     el.qrShareBaseFieldWrap?.classList.toggle('hidden', activeQrMode !== 'live');
     el.qrUrlFieldWrap?.classList.toggle('hidden', activeQrMode !== 'url');
+    el.qrPrivacyNote?.classList.toggle('hidden', activeQrMode !== 'live');
     syncSideTabWithFlip();
 
     el.camPresetButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.cam === state.camPreset);
+      const selected = btn.dataset.cam === state.camPreset;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
   }
 
@@ -2762,7 +2729,7 @@
       ctx.textAlign = 'center';
       ctx.fillText(countryCode, px + 41, py + 33);
 
-      // Bottom-right VERIFIED badge inside portrait
+      // Bottom-right holder badge inside portrait
       drawRoundedRectPath(ctx, px + pw - 102, py + ph - 38, 88, 24, 12);
       ctx.fillStyle = 'rgba(9, 11, 16, 0.85)';
       ctx.fill();
@@ -2771,7 +2738,7 @@
       ctx.stroke();
       ctx.fillStyle = theme.accent;
       ctx.font = '700 12px "JetBrains Mono", monospace';
-      ctx.fillText(t.portraitVerified, px + pw - 58, py + ph - 22);
+      ctx.fillText(t.portraitHolder, px + pw - 58, py + ph - 22);
       ctx.textAlign = 'left';
 
       // Front Signature below portrait
@@ -2990,7 +2957,11 @@
         const lang = btn.dataset.lang;
         if (!I18N[lang]) return;
         state.lang = lang;
-        el.langButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        el.langButtons.forEach((b) => {
+          const selected = b === btn;
+          b.classList.toggle('active', selected);
+          b.setAttribute('aria-pressed', String(selected));
+        });
         saveDeckToStorage();
         renderCardAll();
       });

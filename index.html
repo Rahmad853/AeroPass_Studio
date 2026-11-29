@@ -5,6 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AeroPass Studio — Global Digital Identity Card</title>
+  <meta name="description"
+    content="Design and share a polished digital identity card with a live QR code, contact options, and high-resolution export.">
+  <meta name="theme-color" content="#090B10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AeroPass Studio — Digital Identity Card">
+  <meta property="og:description"
+    content="Design and share a polished digital identity card with a live QR code and high-resolution export.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -25,9 +34,9 @@
 
     <div class="topbar-right">
       <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language Switcher">
-        <button class="lang-btn active" data-lang="en" type="button">EN</button>
-        <button class="lang-btn" data-lang="id" type="button">ID</button>
-        <button class="lang-btn" data-lang="jp" type="button">JP</button>
+        <button class="lang-btn active" data-lang="en" type="button" aria-pressed="true">EN</button>
+        <button class="lang-btn" data-lang="id" type="button" aria-pressed="false">ID</button>
+        <button class="lang-btn" data-lang="jp" type="button" aria-pressed="false">JP</button>
       </div>
 
       <button id="btn-stage-mode" class="top-btn top-btn-ghost" type="button" title="Toggle Fullscreen Stage Mode (H)">
@@ -80,15 +89,15 @@
             <h2 class="module-title" data-i18n="mod1Title">Card Material Finish</h2>
           </div>
           <div class="material-grid" role="group" aria-label="Card Material Finish">
-            <button class="material-btn active" data-material="obsidian" type="button">
+            <button class="material-btn active" data-material="obsidian" type="button" aria-pressed="true">
               <span class="material-swatch swatch-obsidian" aria-hidden="true"></span>
               <span class="material-label" data-i18n="matObsidian">Obsidian &amp; Gold</span>
             </button>
-            <button class="material-btn" data-material="titanium" type="button">
+            <button class="material-btn" data-material="titanium" type="button" aria-pressed="false">
               <span class="material-swatch swatch-titanium" aria-hidden="true"></span>
               <span class="material-label" data-i18n="matTitanium">Brushed Titanium</span>
             </button>
-            <button class="material-btn" data-material="prism" type="button">
+            <button class="material-btn" data-material="prism" type="button" aria-pressed="false">
               <span class="material-swatch swatch-prism" aria-hidden="true"></span>
               <span class="material-label" data-i18n="matPrism">Smoked Glass</span>
             </button>
@@ -208,11 +217,11 @@
               <div class="qr-config-group">
                 <label class="field-section-label" data-i18n="labelQrMode">QR Code Payload Mode</label>
                 <div class="qr-mode-toggle" role="group" aria-label="QR Code Mode">
-                  <button class="qr-mode-btn active" type="button" data-qr-mode="live"
+                  <button class="qr-mode-btn active" type="button" data-qr-mode="live" aria-pressed="true"
                     data-i18n="qrModeLive">Live 3D Card</button>
-                  <button class="qr-mode-btn" type="button" data-qr-mode="contact"
+                  <button class="qr-mode-btn" type="button" data-qr-mode="contact" aria-pressed="false"
                     data-i18n="qrModeContact">WhatsApp Chat</button>
-                  <button class="qr-mode-btn" type="button" data-qr-mode="url"
+                  <button class="qr-mode-btn" type="button" data-qr-mode="url" aria-pressed="false"
                     data-i18n="qrModeUrl">URL Link</button>
                 </div>
 
@@ -228,6 +237,10 @@
                     spellcheck="false" placeholder="https://mpyrahmad.my.id">
                 </div>
                 <span id="qr-payload-hint" class="field-hint"></span>
+                <p id="qr-privacy-note" class="qr-privacy-note" role="note" data-i18n="qrPrivacyNote">
+                  Card details encoded in Live QR links are not encrypted. Anyone with the link can view them,
+                  including address and emergency contact. Share only information you intend to make public.
+                </p>
                 <button id="btn-enlarge-qr" class="qr-enlarge-btn" type="button" data-i18n="qrEnlargeLabel">
                   Enlarge QR for scanning
                 </button>
@@ -329,15 +342,15 @@
 
           <div class="signature-controls">
             <div class="ink-palette" role="group" aria-label="Foil Ink Color">
-              <button class="ink-btn active" data-ink="gold" type="button">
+              <button class="ink-btn active" data-ink="gold" type="button" aria-pressed="true">
                 <span class="ink-dot ink-gold" aria-hidden="true"></span>
                 <span data-i18n="inkGold">Gold Foil</span>
               </button>
-              <button class="ink-btn" data-ink="cyan" type="button">
+              <button class="ink-btn" data-ink="cyan" type="button" aria-pressed="false">
                 <span class="ink-dot ink-cyan" aria-hidden="true"></span>
                 <span data-i18n="inkCyan">Holo Cyan</span>
               </button>
-              <button class="ink-btn" data-ink="chrome" type="button">
+              <button class="ink-btn" data-ink="chrome" type="button" aria-pressed="false">
                 <span class="ink-dot ink-chrome" aria-hidden="true"></span>
                 <span data-i18n="inkChrome">Silver</span>
               </button>
@@ -422,7 +435,7 @@
                       <div class="portrait-frame">
                         <img id="card-portrait-img" alt="Holder Portrait">
                         <span id="card-country-code" class="portrait-country-tag">IDN</span>
-                        <span class="portrait-verified-badge" data-i18n="portraitVerified">VERIFIED</span>
+                        <span class="portrait-holder-badge" data-i18n="portraitHolder">HOLDER</span>
                       </div>
                     </div>
 
